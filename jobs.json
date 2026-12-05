@@ -9,7 +9,9 @@
     "status": "Preparing",
     "description": "Own Microsoft 365, Intune, Entra ID, Purview, Conditional Access, endpoint security. New tenant build, Zero Trust, PowerShell, Graph API, Terraform preferred. SC clearance. Hands-on 1st-3rd line.",
     "notes": "Strong match on Intune / Entra ID / Purview / PowerShell. Gap: Autopilot depth, SC clearance.",
-    "source": "seed"
+    "source": "seed",
+    "cv": "./materials/Roger_Taylor_Reply_CV.docx",
+    "cover": "./materials/Roger_Taylor_Reply_Cover.docx"
   },
   {
     "id": "manchester-azure-m365",
@@ -33,7 +35,9 @@
     "status": "Researching",
     "description": "Hands-on ownership of hybrid Microsoft infrastructure: Azure, Microsoft 365, Entra ID (SSO, Conditional Access), Intune/Autopilot, Exchange Online, Teams, networking (Meraki desirable).",
     "notes": "Strong technical match including Autopilot. Contract rate attractive for senior level.",
-    "source": "auto"
+    "source": "auto",
+    "cv": "./materials/Roger_Taylor_RedKing_CV.docx",
+    "cover": "./materials/Roger_Taylor_RedKing_Cover.docx"
   },
   {
     "id": "bristol-cloud-infra",
@@ -57,6 +61,8 @@
     "status": "Researching",
     "description": "Entra ID security (Conditional Access, MFA, PIM, SSO), Microsoft 365 (Defender XDR, Intune, Exchange, Purview), Azure infrastructure, incident response.",
     "notes": "Strong on identity, Intune, Purview and security focus.",
-    "source": "auto"
+    "source": "auto",
+    "cv": "./materials/Roger_Taylor_Cyber_CV.docx",
+    "cover": "./materials/Roger_Taylor_Cyber_Cover.docx"
   }
 ]
