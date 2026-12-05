@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Hunting Tracker – Skill Match Dashboard</title>
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #e2e8f0; --muted: #94a3b8; --good: #22c55e; --med: #eab308; --low: #ef4444; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 1.2rem 1.5rem; background: #020617; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  h1 { margin: 0; font-size: 1.4rem; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 12px; padding: 1.2rem; border: 1px solid #334155; }
+  h2 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
+  label { display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted); }
+  input, select, textarea { width: 100%; padding: 0.5rem 0.7rem; margin-bottom: 0.8rem; background: #0f172a; border: 1px solid #475569; border-radius: 6px; color: var(--text); font-size: 0.95rem; }
+  textarea { min-height: 80px; resize: vertical; }
+  button { background: var(--accent); color: #0f172a; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  button.secondary { background: #334155; color: var(--text); }
+  button.danger { background: var(--low); color: white; }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .skill { background: #334155; padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.8rem; cursor: pointer; user-select: none; }
+  .skill.active { background: var(--accent); color: #0f172a; }
+  .job-list { display: flex; flex-direction: column; gap: 1rem; }
+  .job { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .match { font-weight: bold; padding: 0.2rem 0.5rem; border-radius: 6px; }
+  .match.high { background: #166534; color: #bbf7d0; }
+  .match.med { background: #854d0e; color: #fef08a; }
+  .match.low { background: #7f1d1d; color: #fecaca; }
+  .status { font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: #334155; }
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .filters select, .filters input { width: auto; margin: 0; }
+  small { color: var(--muted); }
+  .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Hunting Tracker</h1>
+  <div>
+    <button onclick="exportCSV()">Export CSV</button>
+    <button class="secondary" onclick="document.getElementById('skillsModal').style.display='block'">Edit Skills</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <h2>Add / Edit Job</h2>
+      <form id="jobForm">
+        <input type="hidden" id="jobId">
+        <label>Company</label><input id="company" required>
+        <label>Role Title</label><input id="title" required>
+        <label>Location / Setup</label><input id="location" placeholder="e.g. UK Hybrid">
+        <label>Link</label><input id="link" type="url" placeholder="https://...">
+        <label>Salary (optional)</label><input id="salary">
+        <label>Status</label>
+        <select id="status">
+          <option>Researching</option>
+          <option>Preparing</option>
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Offer</option>
+          <option>Rejected</option>
+          <option>Withdrawn</option>
+        </select>
+        <label>Job Description / Requirements (paste to help match)</label>
+        <textarea id="description" placeholder="Paste key requirements here..."></textarea>
+        <label>Your Notes</label>
+        <textarea id="notes"></textarea>
+        <div style="display:flex;gap:0.5rem">
+          <button type="submit">Save Job</button>
+          <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search company, title, notes..." oninput="render()">
+        <select id="filterStatus" onchange="render()">
+          <option value="">All statuses</option>
+          <option>Researching</option><option>Preparing</option><option>Applied</option>
+          <option>Interview</option><option>Offer</option><option>Rejected</option>
+        </select>
+        <select id="filterMatch" onchange="render()">
+          <option value="">All matches</option>
+          <option value="high">High match</option>
+          <option value="med">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div id="jobList" class="job-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Skills Modal -->
+<div id="skillsModal" style="display:none; position:fixed; inset:0; background:#0008; align-items:center; justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
+  <div class="card" style="width:min(500px,90%); max-height:80vh; overflow:auto" onclick="event.stopPropagation()">
+    <h2>Your Skills Profile</h2>
+    <p><small>Click to toggle. These are used for match scoring.</small></p>
+    <div id="skillList" class="skills"></div>
+    <label>Add new skill</label>
+    <div style="display:flex;gap:0.5rem">
+      <input id="newSkill" placeholder="e.g. Terraform">
+      <button type="button" onclick="addSkill()">Add</button>
+    </div>
+    <button style="margin-top:1rem" onclick="document.getElementById('skillsModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SKILLS = [
+  "Microsoft 365","Intune","Entra ID","Azure AD","Purview","PowerShell","Conditional Access",
+  "Endpoint Security","Hybrid Identity","SSO","MFA","PIM","Autopilot","Windows","macOS",
+  "ISO 27001","GDPR","Zero Trust","Teams","Exchange Online","Power Automate"
+];
+
+let skills = JSON.parse(localStorage.getItem('skills') || JSON.stringify(DEFAULT_SKILLS));
+let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+
+// Seed with Reply role if empty
+if (jobs.length === 0) {
+  jobs.push({
+    id: Date.now(),
+    company: "Reply",
+    title: "Senior ICT Infrastructure Engineer",
+    location: "UK / Hybrid (travel to offices)",
+    link: "https://www.reply.com/en/about/careers/uk/job-application/JO-SF-11357",
+    salary: "£60-80k est.",
+    status: "Preparing",
+    description: "Own Microsoft 365, Intune, Entra ID, Purview, Conditional Access, endpoint security. New tenant build, Zero Trust, PowerShell, Graph API, Terraform preferred. SC clearance. Hands-on 1st-3rd line.",
+    notes: "Strong match on Intune / Entra ID / Purview / PowerShell. Gap: Autopilot depth, SC clearance.",
+    created: new Date().toISOString()
+  });
+  save();
+}
+
+function save() {
+  localStorage.setItem('skills', JSON.stringify(skills));
+  localStorage.setItem('jobs', JSON.stringify(jobs));
+}
+
+function renderSkills() {
+  const el = document.getElementById('skillList');
+  el.innerHTML = skills.map(s => `<span class="skill active" onclick="toggleSkill(this)">${s}</span>`).join('');
+}
+function toggleSkill(el) {
+  el.classList.toggle('active');
+  skills = [...document.querySelectorAll('#skillList .skill.active')].map(e => e.textContent);
+  save();
+  render();
+}
+function addSkill() {
+  const v = document.getElementById('newSkill').value.trim();
+  if (v && !skills.includes(v)) {
+    skills.push(v);
+    document.getElementById('newSkill').value = '';
+    renderSkills();
+    save();
+  }
+}
+
+function scoreJob(job) {
+  const text = (job.description + ' ' + job.title + ' ' + job.notes).toLowerCase();
+  const activeSkills = skills.map(s => s.toLowerCase());
+  const matches = activeSkills.filter(s => text.includes(s));
+  const pct = Math.round((matches.length / Math.max(activeSkills.length, 1)) * 100);
+  let level = 'low';
+  if (pct >= 60) level = 'high';
+  else if (pct >= 30) level = 'med';
+  return { pct, level, matches };
+}
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const st = document.getElementById('filterStatus').value;
+  const mt = document.getElementById('filterMatch').value;
+
+  let filtered = jobs.filter(j => {
+    const text = `${j.company} ${j.title} ${j.notes} ${j.description}`.toLowerCase();
+    if (q && !text.includes(q)) return false;
+    if (st && j.status !== st) return false;
+    const sc = scoreJob(j);
+    if (mt && sc.level !== mt) return false;
+    return true;
+  });
+
+  const list = document.getElementById('jobList');
+  if (filtered.length === 0) {
+    list.innerHTML = '<p style="color:#94a3b8">No jobs match the filters. Add one on the left.</p>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(j => {
+    const sc = scoreJob(j);
+    return `
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <strong>${j.title}</strong> at <strong>${j.company}</strong><br>
+          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''}</small>
+        </div>
+        <div style="text-align:right">
+          <span class="match ${sc.level}">${sc.pct}% match</span><br>
+          <span class="status">${j.status}</span>
+        </div>
+      </div>
+      <p style="margin:0.6rem 0 0.3rem;font-size:0.9rem">${(j.notes || '').substring(0,180)}${j.notes && j.notes.length>180?'…':''}</p>
+      <div class="actions">
+        ${j.link ? `<a href="${j.link}" target="_blank"><button class="secondary" type="button">Open</button></a>` : ''}
+        <button type="button" onclick="editJob(${j.id})">Edit</button>
+        <button type="button" class="danger" onclick="deleteJob(${j.id})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('jobForm').onsubmit = e => {
+  e.preventDefault();
+  const id = document.getElementById('jobId').value;
+  const job = {
+    id: id ? +id : Date.now(),
+    company: document.getElementById('company').value,
+    title: document.getElementById('title').value,
+    location: document.getElementById('location').value,
+    link: document.getElementById('link').value,
+    salary: document.getElementById('salary').value,
+    status: document.getElementById('status').value,
+    description: document.getElementById('description').value,
+    notes: document.getElementById('notes').value,
+    created: id ? jobs.find(j=>j.id==id)?.created : new Date().toISOString()
+  };
+  if (id) {
+    const i = jobs.findIndex(j => j.id == id);
+    if (i >= 0) jobs[i] = job;
+  } else {
+    jobs.unshift(job);
+  }
+  save();
+  resetForm();
+  render();
+};
+
+function editJob(id) {
+  const j = jobs.find(x => x.id === id);
+  if (!j) return;
+  document.getElementById('jobId').value = j.id;
+  document.getElementById('company').value = j.company;
+  document.getElementById('title').value = j.title;
+  document.getElementById('location').value = j.location || '';
+  document.getElementById('link').value = j.link || '';
+  document.getElementById('salary').value = j.salary || '';
+  document.getElementById('status').value = j.status;
+  document.getElementById('description').value = j.description || '';
+  document.getElementById('notes').value = j.notes || '';
+  window.scrollTo(0,0);
+}
+
+function deleteJob(id) {
+  if (confirm('Delete this job?')) {
+    jobs = jobs.filter(j => j.id !== id);
+    save();
+    render();
+  }
+}
+
+function resetForm() {
+  document.getElementById('jobForm').reset();
+  document.getElementById('jobId').value = '';
+}
+
+function exportCSV() {
+  const headers = ['Company','Title','Location','Salary','Status','Link','Notes','Description','Created'];
+  const rows = jobs.map(j => headers.map(h => {
+    const key = h.toLowerCase().replace(' ', '');
+    let val = j[key] || j[h.toLowerCase()] || '';
+    if (h === 'Title') val = j.title;
+    if (h === 'Location') val = j.location;
+    return `"${String(val).replace(/"/g,'""')}"`;
+  }).join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'job-tracker.csv';
+  a.click();
+}
+
+renderSkills();
+render();
+</script>
+</body>
+</html>
