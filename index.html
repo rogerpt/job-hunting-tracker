@@ -232,8 +232,8 @@ function render() {
         ${j.link ? `<a href="${j.link}" target="_blank"><button class="secondary" type="button">Open</button></a>` : ''}
         ${j.cv ? `<a href="${j.cv}" target="_blank" download><button class="secondary" type="button">CV</button></a>` : ''}
         ${j.cover ? `<a href="${j.cover}" target="_blank" download><button class="secondary" type="button">Cover</button></a>` : ''}
-        <button type="button" onclick="editJob(${j.id})">Edit</button>
-        <button type="button" class="danger" onclick="deleteJob(${j.id})">Delete</button>
+        <button type="button" onclick="editJob('${j.id}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteJob('${j.id}')">Delete</button>
       </div>
     </div>`;
   }).join('');
@@ -243,7 +243,7 @@ document.getElementById('jobForm').onsubmit = e => {
   e.preventDefault();
   const id = document.getElementById('jobId').value;
   const job = {
-    id: id ? +id : Date.now(),
+    id: id || Date.now(),
     company: document.getElementById('company').value,
     title: document.getElementById('title').value,
     location: document.getElementById('location').value,
@@ -252,10 +252,10 @@ document.getElementById('jobForm').onsubmit = e => {
     status: document.getElementById('status').value,
     description: document.getElementById('description').value,
     notes: document.getElementById('notes').value,
-    created: id ? jobs.find(j=>j.id==id)?.created : new Date().toISOString()
+    created: id ? jobs.find(j => String(j.id) === String(id))?.created : new Date().toISOString()
   };
   if (id) {
-    const i = jobs.findIndex(j => j.id == id);
+    const i = jobs.findIndex(j => String(j.id) === String(id));
     if (i >= 0) jobs[i] = job;
   } else {
     jobs.unshift(job);
@@ -266,7 +266,7 @@ document.getElementById('jobForm').onsubmit = e => {
 };
 
 function editJob(id) {
-  const j = jobs.find(x => x.id === id);
+  const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
   document.getElementById('jobId').value = j.id;
   document.getElementById('company').value = j.company;
@@ -282,7 +282,7 @@ function editJob(id) {
 
 function deleteJob(id) {
   if (confirm('Delete this job?')) {
-    jobs = jobs.filter(j => j.id !== id);
+    jobs = jobs.filter(j => String(j.id) !== String(id));
     save();
     render();
   }
