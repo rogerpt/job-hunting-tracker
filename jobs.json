@@ -75,7 +75,8 @@
     "status": "Researching",
     "description": "Hands-on senior role: solution design, project delivery and technical ownership across Azure and Microsoft 365. Entra ID, Intune/Autopilot, Conditional Access, Defender/Purview, PowerShell, Graph.",
     "notes": "Excellent match on M365, Intune, Entra ID, Conditional Access and PowerShell. Hybrid London.",
-    "source": "auto"
+    "source": "auto",
+    "closingDate": "2026-11-12"
   },
   {
     "id": "cma-senior-euc-intune",
@@ -87,7 +88,8 @@
     "status": "Researching",
     "description": "Design, implement and support modern endpoint management: Microsoft Intune, Windows Autopilot, co-managed estates. Entra ID, Group Policy, hybrid identity, PowerShell automation, security controls and compliance.",
     "notes": "Strong Intune/Autopilot/Entra ID/PowerShell focus. Public sector.",
-    "source": "auto"
+    "source": "auto",
+    "closingDate": "2026-11-30"
   },
   {
     "id": "viqu-senior-infra-london",
