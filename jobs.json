@@ -64,5 +64,29 @@
     "source": "auto",
     "cv": "./materials/Roger_Taylor_Cyber_CV.docx",
     "cover": "./materials/Roger_Taylor_Cyber_Cover.docx"
+  },
+  {
+    "id": "ecs-senior-m365-azure",
+    "company": "ECS Resource Group (client)",
+    "title": "Senior Microsoft 365 & Azure Engineer",
+    "location": "London – Hybrid",
+    "link": "https://www.exec-appointments.com/job/2017747/senior-microsoft-365-and-azure-engineer/",
+    "salary": "£55,000 - £70,000",
+    "status": "Researching",
+    "description": "Hands-on senior role: solution design, project delivery and technical ownership across Azure and Microsoft 365. Entra ID, Intune/Autopilot, Conditional Access, Defender/Purview, PowerShell, Graph.",
+    "notes": "Excellent match on M365, Intune, Entra ID, Conditional Access and PowerShell. Hybrid London.",
+    "source": "auto"
+  },
+  {
+    "id": "cma-senior-euc-intune",
+    "company": "Competition & Markets Authority",
+    "title": "Senior EUC Engineer – Microsoft Intune & Modern Workplace",
+    "location": "London",
+    "link": "https://www.wearedevelopers.com/jobs/ext/4793321-senior-euc-engineer-microsoft-intune-modern-workplace",
+    "salary": "£51,255 - £55,125",
+    "status": "Researching",
+    "description": "Design, implement and support modern endpoint management: Microsoft Intune, Windows Autopilot, co-managed estates. Entra ID, Group Policy, hybrid identity, PowerShell automation, security controls and compliance.",
+    "notes": "Strong Intune/Autopilot/Entra ID/PowerShell focus. Public sector.",
+    "source": "auto"
   }
 ]
