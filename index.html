@@ -43,7 +43,7 @@
   <h1>Job Hunting Tracker</h1>
   <div>
     <button onclick="exportCSV()">Export CSV</button>
-    <button class="secondary" onclick="loadSharedJobs(); alert('Searching for new roles… refreshed.');">Search / Refresh Jobs</button>
+    <button class="secondary" onclick="loadSharedJobs()">Search / Refresh Jobs</button>
     <button class="secondary" onclick="document.getElementById('skillsModal').style.display='block'">Edit Skills</button>
   </div>
 </header>
@@ -125,11 +125,10 @@ const DEFAULT_SKILLS = [
 let skills = JSON.parse(localStorage.getItem('skills') || JSON.stringify(DEFAULT_SKILLS));
 let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
 
-// Load shared jobs.json and merge new ones (by id) without overwriting user changes
 async function loadSharedJobs() {
   try {
     const res = await fetch('./jobs.json?_=' + Date.now());
-    if (!res.ok) return;
+    if (!res.ok) throw new Error('Failed to fetch');
     const shared = await res.json();
     let added = 0;
     shared.forEach(sj => {
@@ -138,24 +137,22 @@ async function loadSharedJobs() {
           ...sj,
           status: sj.status || 'Researching',
           created: new Date().toISOString(),
-          source: 'shared'
+          source: sj.source || 'shared'
         });
         added++;
       }
     });
     if (added > 0) {
       save();
-      console.log('Added', added, 'new shared jobs');
+      alert('Added ' + added + ' new matching role(s).');
+    } else {
+      alert('No new roles found. All current matches are already in your list.');
     }
   } catch (e) {
-    console.log('Could not load shared jobs', e);
+    console.error(e);
+    alert('Could not refresh jobs. Check that jobs.json is available.');
   }
   render();
-}
-
-// Seed only if completely empty (fallback)
-if (jobs.length === 0) {
-  // fallback seed kept minimal; shared file is preferred
 }
 
 function save() {
