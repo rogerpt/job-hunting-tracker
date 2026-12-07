@@ -204,6 +204,14 @@ function render() {
   const sort = document.getElementById('sortBy')?.value || 'latest';
 
   let filtered = jobs.filter(j => {
+    // Exclude jobs with a closing date that has already passed
+    if (j.closingDate) {
+      const closing = new Date(j.closingDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (closing < today) return false;
+    }
+
     const text = `${j.company} ${j.title} ${j.notes} ${j.description}`.toLowerCase();
     if (q && !text.includes(q)) return false;
     if (st && j.status !== st) return false;
@@ -242,7 +250,7 @@ function render() {
       <div class="job-header">
         <div>
           <strong>${j.title}</strong> at <strong>${j.company}</strong><br>
-          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''}</small>
+          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''} ${j.closingDate ? '· Closes ' + j.closingDate : ''}</small>
         </div>
         <div style="text-align:right">
           <span class="match ${sc.level}">${sc.pct}% match</span><br>
