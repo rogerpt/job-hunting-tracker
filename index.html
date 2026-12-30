@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Hunting Tracker – Skill Match Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="./config.js"></script>
 <style>
   :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #e2e8f0; --muted: #94a3b8; --good: #22c55e; --med: #eab308; --low: #ef4444; }
@@ -509,7 +509,8 @@ function render() {
   list.innerHTML = html;
 }
 
-document.getElementById('jobForm').onsubmit = async e => {
+const _jobForm = document.getElementById('jobForm');
+if (_jobForm) _jobForm.onsubmit = async e => {
   e.preventDefault();
   if (!session) return;
   const id = document.getElementById('jobId').value;
@@ -667,23 +668,41 @@ async function loadSharedJobs() {
 }
 
 async function boot() {
-  if (!hasConfig()) {
-    showGate();
-    return;
-  }
-  supabase = initClient();
-  const { data: { session: s } } = await supabase.auth.getSession();
-  session = s;
-  showGate();
-  if (session) await loadFromCloud();
-  supabase.auth.onAuthStateChange(async (_event, s2) => {
-    session = s2;
+  try {
+    if (!hasConfig()) {
+      showGate();
+      return;
+    }
+    if (!window.supabase || !window.supabase.createClient) {
+      throw new Error('Supabase library failed to load. Check network / ad blockers.');
+    }
+    supabase = initClient();
+    if (!supabase) throw new Error('Could not create Supabase client.');
+    const { data, error } = await supabase.auth.getSession();
+    if (error) console.warn('getSession:', error);
+    session = data && data.session ? data.session : null;
     showGate();
     if (session) await loadFromCloud();
-  });
+    supabase.auth.onAuthStateChange(async (_event, s2) => {
+      session = s2;
+      showGate();
+      if (session) await loadFromCloud();
+    });
+  } catch (err) {
+    console.error(err);
+    showGate();
+    const msg = document.getElementById('authMsg');
+    if (msg) msg.textContent = 'Startup error: ' + (err && err.message ? err.message : String(err));
+    document.getElementById('authGate').style.display = 'block';
+    document.getElementById('configMissing').style.display = 'none';
+  }
 }
 
-boot();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
 </script>
 </body>
 </html>
