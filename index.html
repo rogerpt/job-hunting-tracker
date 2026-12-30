@@ -576,15 +576,18 @@ async function cleanStaleJobs() {
 function generateCV(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
-  const desc = (j.description || '').slice(0, 1500);
-  const prompt = encodeURIComponent(`Create a tailored CV for Roger Taylor (Senior IT Contractor / Cloud & Infrastructure Specialist, Microsoft 365, Intune, Entra ID, PowerShell) for this role:\n\nCompany: ${j.company}\nTitle: ${j.title}\nLocation: ${j.location || ''}\n\nJob description:\n${desc}\n\nMake it ATS-friendly, highlight matching skills, and keep it professional. Output as structured Word-document content.`);
-  window.open('https://grok.x.ai/?q=' + prompt, '_blank');
-  alert('Opened Grok with a tailored CV prompt for ' + j.title + '. After generating, save the .docx into your OneDrive Applications/' + (j.company || 'Company') + ' folder.');
+  const msg = 'Generate tailored CV for: ' + j.company + ' – ' + j.title + '\nLocation: ' + (j.location||'') + '\n\nDescription:\n' + (j.description||'').slice(0,800);
+  navigator.clipboard.writeText(msg).then(() => {
+    alert('Job details copied. Paste them in the Grok chat and say "generate CV and save to Google Drive".\n\nOr just reply here with the company name and I will generate + save it automatically.');
+  }).catch(() => {
+    alert('Company: ' + j.company + '\nTitle: ' + j.title + '\n\nReply in the Grok chat with this info to generate the CV.');
+  });
 }
 function reviewCV(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
-  alert('Review CV for ' + j.title + ' at ' + j.company + '.\n\nCheck your OneDrive: Documents/CV/Applications/' + (j.company || 'Company') + '/ for the latest tailored file.\n\n(Full auto-open from the browser is limited; files are saved there by the bot.)');
+  window.open('https://drive.google.com/drive/folders/1ZLMkKFjcmnCskqSkHi7i7kV4uwj4gp-0', '_blank');
+  alert('Opened Google Drive Applications folder.\nLook for a subfolder named "' + (j.company || 'Company') + '" for the tailored CV.');
 }
 
 function editJob(id) {
