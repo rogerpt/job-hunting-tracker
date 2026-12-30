@@ -1,3 +1,3 @@
 // Supabase – Project Settings → API
 window.SUPABASE_URL = 'https://ttlxkuvirrciaozkuprl.supabase.co';
-window.SUPABASE_ANON_KEY = 'sb_publishable_ywIbGK6aI19X1Uyktrb_rQ_0nVDqB2s';
+window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0bHhrdXZpcnJjaWFvemt1cHJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MjYyNDcsImV4cCI6MjExNDIwMjI0N30.NrrD0S6say72Px478JzxvW7HDe7zavvMMZk1f1XmVJQ';
