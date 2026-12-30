@@ -282,5 +282,41 @@
     "description": "Lead M365 and infrastructure projects for MSP customers. Hands-on Entra ID (Conditional Access, MFA, hybrid), Intune/Autopilot, Defender, Purview, Exchange, SharePoint, Teams. Senior escalation, mentoring, networking skills.",
     "notes": "Strong senior M365/Intune/Entra ID match for MSP work. Hybrid Reading with travel. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "techresourcing-intune-entra-specialists",
+    "company": "Technology Resourcing (deep tech client)",
+    "title": "Microsoft Intune and Entra ID specialists (x3 roles)",
+    "location": "London and/or Reading – Hybrid (40% office / 60% WFH, min 2 days/week)",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
+    "salary": "Competitive + benefits (stock options for permanent)",
+    "status": "Researching",
+    "description": "Three specialist roles for a well-funded deep tech company modernising workplace tech: 1) Senior Endpoint Engineer (Intune) – permanent, own Intune/Autopilot/Apple BM across Windows/macOS/iOS/Linux, PowerShell/Graph automation. 2) IAM Engineer (Entra ID) – permanent, own Conditional Access, MFA, PIM, SSO/SAML/OIDC/SCIM, identity governance. 3) Modern Workplace Deployment Engineer – 6-month FTC PAYE, SME for Intune/Entra implementation with delivery partner, Autopilot migrations, SSO. Hybrid London/Reading.",
+    "notes": "Excellent pure Intune + Entra ID focus across three distinct senior/specialist roles. Hybrid Reading/London, scaling deep-tech environment. Strong technical ownership match.",
+    "source": "web-scan"
+  },
+  {
+    "id": "oqc-senior-endpoint-intune",
+    "company": "Oxford Quantum Circuits (OQC)",
+    "title": "Senior Endpoint Engineer (Microsoft Intune)",
+    "location": "Reading – Hybrid / on-site office",
+    "link": "https://uk.linkedin.com/jobs/view/senior-endpoint-engineer-microsoft-intune-at-oqc-4500031789",
+    "salary": "TBC (senior level)",
+    "status": "Researching",
+    "description": "Own design, security and operation of global endpoint estate (Windows, macOS, iOS, Linux) using Microsoft Intune as primary platform. Autopilot, Apple Business Manager, compliance policies, Conditional Access signals, automation with PowerShell/Graph. Work closely with Identity & Access Engineer. Reporting to IT Director.",
+    "notes": "Strong pure Intune/endpoint ownership match in innovative quantum computing company. Reading-based hybrid. Complements the separate IAM Engineer role also open at OQC.",
+    "source": "web-scan"
+  },
+  {
+    "id": "cameronkennedy-senior-cloud-identity-m365",
+    "company": "Cameron Kennedy (wealth management client)",
+    "title": "Senior Cloud, Identity & Microsoft 365 Engineer",
+    "location": "London – Permanent (hybrid expected)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-cloud-identity-microsoft-365-engineer-at-cameron-kennedy-4498774113",
+    "salary": "Competitive (wealth management package)",
+    "status": "Researching",
+    "description": "Greenfield opportunity: build new AD forest, Entra ID and standalone Microsoft 365 tenant for UK wealth manager technology separation. Tenant-to-tenant migrations (Exchange, Teams, SharePoint, OneDrive via Quest), Conditional Access/MFA, Intune endpoint policies, Azure environment design. Own the platform after migration.",
+    "notes": "Outstanding greenfield AD/Entra/M365 build + migration match. Permanent London role in regulated wealth management. Similar to existing VirtueTech opportunity.",
+    "source": "web-scan"
   }
 ]
