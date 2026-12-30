@@ -186,5 +186,29 @@
     "description": "Senior technical expertise across Azure, Active Directory, Entra ID, Microsoft 365 and Intune for greenfield site at trading firm. Identity, tenant configuration, endpoint integration, Conditional Access, MFA, Exchange, Teams, SharePoint.",
     "notes": "Outstanding match on Entra ID / M365 / Intune / Azure / identity. High salary, hybrid London. From LinkedIn job alert email.",
     "source": "email-linkedin"
+  },
+  {
+    "id": "xoriant-infrastructure-m365",
+    "company": "Xoriant",
+    "title": "Infrastructure M365 Engineer",
+    "location": "Canary Wharf, London – Hybrid (2 days/week)",
+    "link": "https://uk.linkedin.com/jobs/view/infrastructure-m365-engineer-at-xoriant-4503430823",
+    "salary": "Contract – Inside IR35 (12+ months)",
+    "status": "Researching",
+    "description": "Design and implement secure infrastructure and Microsoft 365 solutions. Entra ID, Intune, Conditional Access, MFA, Defender, Purview, SharePoint, Teams, Exchange Online, PowerShell, Windows Server, VMware. Hybrid Canary Wharf.",
+    "notes": "Strong M365 / Entra ID / Intune / security match. Contract Inside IR35. From LinkedIn job alert email.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "nigelfrank-senior-systems-m365-azure",
+    "company": "Nigel Frank International (investment management client)",
+    "title": "Senior Systems Engineer – Microsoft 365 & Azure",
+    "location": "Central London – Hybrid (3 days onsite)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-systems-engineer-%E2%80%93-microsoft-365-azure-at-nigel-frank-international-4502884121",
+    "salary": "Permanent – competitive",
+    "status": "Researching",
+    "description": "Manage and enhance Microsoft 365 (Entra ID, Intune, Exchange Online). Azure infrastructure and migrations. Conditional Access, Purview, Sensitivity Labels, DLP. ~70% project / 30% BAU. Hybrid Central London.",
+    "notes": "Excellent senior M365 / Intune / Entra ID / Azure match. Permanent hybrid. From LinkedIn job alert email.",
+    "source": "email-linkedin"
   }
 ]
