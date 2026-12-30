@@ -210,5 +210,41 @@
     "description": "Manage and enhance Microsoft 365 (Entra ID, Intune, Exchange Online). Azure infrastructure and migrations. Conditional Access, Purview, Sensitivity Labels, DLP. ~70% project / 30% BAU. Hybrid Central London.",
     "notes": "Excellent senior M365 / Intune / Entra ID / Azure match. Permanent hybrid. From LinkedIn job alert email.",
     "source": "email-linkedin"
+  },
+  {
+    "id": "linsco-berkshire-m365-infra",
+    "company": "Linsco (Berkshire Local Authority)",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire – Hybrid (1-2 days/week on site)",
+    "link": "https://www.totaljobs.com/job/senior-m365-infrastructure-engineer/linsco-ltd-job108458980",
+    "salary": "£430 per day (Umbrella)",
+    "status": "Researching",
+    "description": "Hands-on senior role implementing, maintaining and supporting Microsoft infrastructure across on-premises, cloud and hybrid environments for a local authority. Microsoft 365, Azure, Entra ID, Intune/SCCM, Windows Server, AD, Hyper-V, Defender. Third-line support, projects and continuous improvement.",
+    "notes": "Strong M365/Entra ID/Intune/Azure match. Hybrid Berkshire, contract rate. Public sector.",
+    "source": "web-scan"
+  },
+  {
+    "id": "cloudbridge-m365-migration-remote",
+    "company": "Cloud Bridge Tech Recruitment (Financial Services client)",
+    "title": "M365 Migration Engineer",
+    "location": "Fully Remote (UK)",
+    "link": "https://uk.linkedin.com/jobs/view/m365-migration-engineer-12-month-contract-uk-fully-remote-at-cloud-bridge-tech-recruitment-4501396123",
+    "salary": "Up to £600 per day (Inside IR35)",
+    "status": "Researching",
+    "description": "Hands-on technical expertise for major M365 transformation: tenant management, Intune endpoint management & provisioning, Defender security, migrations, governance. 12-month initial contract, fully remote UK.",
+    "notes": "Excellent remote M365/Intune/Defender match. High day rate. Transformation/migration focus.",
+    "source": "web-scan"
+  },
+  {
+    "id": "franklinfitch-senior-m365-london",
+    "company": "Franklin Fitch (MSP client)",
+    "title": "Senior M365 Engineer",
+    "location": "London – Hybrid (office & client sites)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-m365-engineer-at-franklin-fitch-4503728475",
+    "salary": "Contract (rate TBC)",
+    "status": "Researching",
+    "description": "Senior hands-on engineering for MSP: deliver client projects, migrations, upgrades across Microsoft 365, Azure and hybrid. Escalation point. Strong Entra ID, Conditional Access, Intune/Autopilot, Exchange, Teams, SharePoint.",
+    "notes": "Strong senior M365/Intune/Entra ID/Azure match. Hybrid London contract for MSP work.",
+    "source": "web-scan"
   }
 ]
