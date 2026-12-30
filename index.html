@@ -35,7 +35,11 @@
   .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
   .filters select, .filters input { width: auto; margin: 0; }
   small { color: var(--muted); }
-  .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+  .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+  .section-title { font-size: 0.95rem; color: var(--accent); margin: 1.2rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 0.5rem; }
+  .section-title:first-child { margin-top: 0; }
+  .job.email { border-left: 3px solid #a78bfa; }
+  .source-badge { font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 999px; background: #4c1d95; color: #e9d5ff; margin-left: 0.35rem; }
 </style>
 </head>
 <body>
@@ -69,6 +73,13 @@
           <option>Rejected</option>
           <option>Withdrawn</option>
         </select>
+        <label>Source</label>
+        <select id="source">
+          <option value="manual">Manual</option>
+          <option value="email">Email</option>
+          <option value="auto">Auto search</option>
+          <option value="seed">Seed</option>
+        </select>
         <label>Job Description / Requirements (paste to help match)</label>
         <textarea id="description" placeholder="Paste key requirements here..."></textarea>
         <label>Your Notes</label>
@@ -99,6 +110,11 @@
           <option value="date">Date (newest first)</option>
           <option value="match">Match % (highest first)</option>
           <option value="company">Company A–Z</option>
+        </select>
+        <select id="filterSource" onchange="render()">
+          <option value="">All sources</option>
+          <option value="email">From email</option>
+          <option value="other">Not email</option>
         </select>
       </div>
       <div id="jobList" class="job-list"></div>
@@ -131,34 +147,21 @@ const DEFAULT_SKILLS = [
 let skills = JSON.parse(localStorage.getItem('skills') || JSON.stringify(DEFAULT_SKILLS));
 let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
 
-async function loadSharedJobs() {
-  try {
-    const res = await fetch('./jobs.json?_=' + Date.now());
-    if (!res.ok) throw new Error('Failed to fetch');
-    const shared = await res.json();
-    let added = 0;
-    shared.forEach(sj => {
-      if (!jobs.some(j => j.id === sj.id || (j.company === sj.company && j.title === sj.title))) {
-        jobs.push({
-          ...sj,
-          status: sj.status || 'Researching',
-          created: new Date().toISOString(),
-          source: sj.source || 'shared'
-        });
-        added++;
-      }
-    });
-    if (added > 0) {
-      save();
-      alert('Added ' + added + ' new matching role(s).');
-    } else {
-      alert('No new roles found. All current matches are already in your list.');
-    }
-  } catch (e) {
-    console.error(e);
-    alert('Could not refresh jobs. Check that jobs.json is available.');
-  }
-  render();
+// Seed with Reply role if empty
+if (jobs.length === 0) {
+  jobs.push({
+    id: Date.now(),
+    company: "Reply",
+    title: "Senior ICT Infrastructure Engineer",
+    location: "UK / Hybrid (travel to offices)",
+    link: "https://www.reply.com/en/about/careers/uk/job-application/JO-SF-11357",
+    salary: "£60-80k est.",
+    status: "Preparing",
+    description: "Own Microsoft 365, Intune, Entra ID, Purview, Conditional Access, endpoint security. New tenant build, Zero Trust, PowerShell, Graph API, Terraform preferred. SC clearance. Hands-on 1st-3rd line.",
+    notes: "Strong match on Intune / Entra ID / Purview / PowerShell. Gap: Autopilot depth, SC clearance.",
+    created: new Date().toISOString()
+  });
+  save();
 }
 
 function save() {
@@ -197,11 +200,39 @@ function scoreJob(job) {
   return { pct, level, matches };
 }
 
+function jobCard(j) {
+  const sc = scoreJob(j);
+  const isEmail = (j.source || '') === 'email';
+  return `
+    <div class="job${isEmail ? ' email' : ''}">
+      <div class="job-header">
+        <div>
+          <strong>${j.title}</strong> at <strong>${j.company}</strong>
+          ${isEmail ? '<span class="source-badge">Email</span>' : ''}<br>
+          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''} ${j.closingDate ? '· Closes ' + j.closingDate : ''}</small>
+        </div>
+        <div style="text-align:right">
+          <span class="match ${sc.level}">${sc.pct}% match</span><br>
+          <span class="status">${j.status}</span>
+        </div>
+      </div>
+      <p style="margin:0.6rem 0 0.3rem;font-size:0.9rem">${(j.notes || '').substring(0,180)}${j.notes && j.notes.length>180?'…':''}</p>
+      <div class="actions">
+        ${j.link ? `<a href="${j.link}" target="_blank"><button class="secondary" type="button">Open</button></a>` : ''}
+        ${j.cv ? `<a href="${j.cv}" target="_blank" download><button class="secondary" type="button">CV</button></a>` : ''}
+        ${j.cover ? `<a href="${j.cover}" target="_blank" download><button class="secondary" type="button">Cover</button></a>` : ''}
+        <button type="button" onclick="editJob('${j.id}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteJob('${j.id}')">Delete</button>
+      </div>
+    </div>`;
+}
+
 function render() {
   const q = document.getElementById('search').value.toLowerCase();
   const st = document.getElementById('filterStatus').value;
   const mt = document.getElementById('filterMatch').value;
   const sort = document.getElementById('sortBy')?.value || 'latest';
+  const srcFilter = document.getElementById('filterSource')?.value || '';
 
   let filtered = jobs.filter(j => {
     // Exclude jobs with a closing date that has already passed
@@ -217,6 +248,9 @@ function render() {
     if (st && j.status !== st) return false;
     const sc = scoreJob(j);
     if (mt && sc.level !== mt) return false;
+    const isEmail = (j.source || '') === 'email';
+    if (srcFilter === 'email' && !isEmail) return false;
+    if (srcFilter === 'other' && isEmail) return false;
     return true;
   });
 
@@ -243,35 +277,25 @@ function render() {
     return;
   }
 
-  list.innerHTML = filtered.map(j => {
-    const sc = scoreJob(j);
-    return `
-    <div class="job">
-      <div class="job-header">
-        <div>
-          <strong>${j.title}</strong> at <strong>${j.company}</strong><br>
-          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''} ${j.closingDate ? '· Closes ' + j.closingDate : ''}</small>
-        </div>
-        <div style="text-align:right">
-          <span class="match ${sc.level}">${sc.pct}% match</span><br>
-          <span class="status">${j.status}</span>
-        </div>
-      </div>
-      <p style="margin:0.6rem 0 0.3rem;font-size:0.9rem">${(j.notes || '').substring(0,180)}${j.notes && j.notes.length>180?'…':''}</p>
-      <div class="actions">
-        ${j.link ? `<a href="${j.link}" target="_blank"><button class="secondary" type="button">Open</button></a>` : ''}
-        ${j.cv ? `<a href="${j.cv}" target="_blank" download><button class="secondary" type="button">CV</button></a>` : ''}
-        ${j.cover ? `<a href="${j.cover}" target="_blank" download><button class="secondary" type="button">Cover</button></a>` : ''}
-        <button type="button" onclick="editJob('${j.id}')">Edit</button>
-        <button type="button" class="danger" onclick="deleteJob('${j.id}')">Delete</button>
-      </div>
-    </div>`;
-  }).join('');
+  const emailJobs = filtered.filter(j => (j.source || '') === 'email');
+  const otherJobs = filtered.filter(j => (j.source || '') !== 'email');
+
+  let html = '';
+  if (emailJobs.length) {
+    html += `<div class="section-title">From email <small style="color:var(--muted);font-weight:normal">(${emailJobs.length})</small></div>`;
+    html += emailJobs.map(jobCard).join('');
+  }
+  if (otherJobs.length) {
+    html += `<div class="section-title">${emailJobs.length ? 'Other roles' : 'Roles'} <small style="color:var(--muted);font-weight:normal">(${otherJobs.length})</small></div>`;
+    html += otherJobs.map(jobCard).join('');
+  }
+  list.innerHTML = html;
 }
 
 document.getElementById('jobForm').onsubmit = e => {
   e.preventDefault();
   const id = document.getElementById('jobId').value;
+  const existing = id ? jobs.find(j => String(j.id) === String(id)) : null;
   const job = {
     id: id || Date.now(),
     company: document.getElementById('company').value,
@@ -280,9 +304,13 @@ document.getElementById('jobForm').onsubmit = e => {
     link: document.getElementById('link').value,
     salary: document.getElementById('salary').value,
     status: document.getElementById('status').value,
+    source: document.getElementById('source').value || 'manual',
     description: document.getElementById('description').value,
     notes: document.getElementById('notes').value,
-    created: id ? jobs.find(j => String(j.id) === String(id))?.created : new Date().toISOString()
+    created: existing?.created || new Date().toISOString(),
+    cv: existing?.cv,
+    cover: existing?.cover,
+    closingDate: existing?.closingDate
   };
   if (id) {
     const i = jobs.findIndex(j => String(j.id) === String(id));
@@ -305,6 +333,7 @@ function editJob(id) {
   document.getElementById('link').value = j.link || '';
   document.getElementById('salary').value = j.salary || '';
   document.getElementById('status').value = j.status;
+  document.getElementById('source').value = j.source || 'manual';
   document.getElementById('description').value = j.description || '';
   document.getElementById('notes').value = j.notes || '';
   window.scrollTo(0,0);
@@ -337,6 +366,37 @@ function exportCSV() {
   a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
   a.download = 'job-tracker.csv';
   a.click();
+}
+
+
+async function loadSharedJobs() {
+  try {
+    const res = await fetch('./jobs.json?_=' + Date.now());
+    if (!res.ok) throw new Error('Failed to fetch jobs.json');
+    const shared = await res.json();
+    let added = 0;
+    shared.forEach(sj => {
+      if (!jobs.some(j => j.id === sj.id || (j.company === sj.company && j.title === sj.title))) {
+        jobs.push({
+          ...sj,
+          status: sj.status || 'Researching',
+          created: new Date().toISOString(),
+          source: sj.source || 'shared'
+        });
+        added++;
+      }
+    });
+    if (added > 0) {
+      save();
+      alert(`Added ${added} new matching role(s).`);
+    } else {
+      alert('No new roles found. All current matches are already in your list.');
+    }
+  } catch (e) {
+    console.error(e);
+    alert('Could not refresh jobs. Check that jobs.json is available.');
+  }
+  render();
 }
 
 renderSkills();
