@@ -147,7 +147,6 @@ const DEFAULT_SKILLS = [
 let skills = JSON.parse(localStorage.getItem('skills') || JSON.stringify(DEFAULT_SKILLS));
 let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
 
-// Seed with Reply role if empty
 if (jobs.length === 0) {
   jobs.push({
     id: Date.now(),
@@ -200,9 +199,13 @@ function scoreJob(job) {
   return { pct, level, matches };
 }
 
+function isEmailSource(j) {
+  return String(j.source || '').toLowerCase().startsWith('email');
+}
+
 function jobCard(j) {
   const sc = scoreJob(j);
-  const isEmail = (j.source || '') === 'email';
+  const isEmail = isEmailSource(j);
   return `
     <div class="job${isEmail ? ' email' : ''}">
       <div class="job-header">
@@ -235,39 +238,29 @@ function render() {
   const srcFilter = document.getElementById('filterSource')?.value || '';
 
   let filtered = jobs.filter(j => {
-    // Exclude jobs with a closing date that has already passed
     if (j.closingDate) {
       const closing = new Date(j.closingDate);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       if (closing < today) return false;
     }
-
     const text = `${j.company} ${j.title} ${j.notes} ${j.description}`.toLowerCase();
     if (q && !text.includes(q)) return false;
     if (st && j.status !== st) return false;
     const sc = scoreJob(j);
     if (mt && sc.level !== mt) return false;
-    const isEmail = (j.source || '') === 'email';
+    const isEmail = isEmailSource(j);
     if (srcFilter === 'email' && !isEmail) return false;
     if (srcFilter === 'other' && isEmail) return false;
     return true;
   });
 
-  // Sort
   filtered.sort((a, b) => {
-    if (sort === 'match') {
-      return scoreJob(b).pct - scoreJob(a).pct;
-    }
+    if (sort === 'match') return scoreJob(b).pct - scoreJob(a).pct;
     if (sort === 'date') {
-      const da = new Date(a.created || 0).getTime();
-      const db = new Date(b.created || 0).getTime();
-      return db - da;
+      return new Date(b.created || 0).getTime() - new Date(a.created || 0).getTime();
     }
-    if (sort === 'company') {
-      return (a.company || '').localeCompare(b.company || '');
-    }
-    // latest added = original array order reversed (newest first)
+    if (sort === 'company') return (a.company || '').localeCompare(b.company || '');
     return jobs.indexOf(b) - jobs.indexOf(a);
   });
 
@@ -277,8 +270,8 @@ function render() {
     return;
   }
 
-  const emailJobs = filtered.filter(j => (j.source || '') === 'email');
-  const otherJobs = filtered.filter(j => (j.source || '') !== 'email');
+  const emailJobs = filtered.filter(isEmailSource);
+  const otherJobs = filtered.filter(j => !isEmailSource(j));
 
   let html = '';
   if (emailJobs.length) {
@@ -355,8 +348,7 @@ function resetForm() {
 function exportCSV() {
   const headers = ['Company','Title','Location','Salary','Status','Link','Notes','Description','Created'];
   const rows = jobs.map(j => headers.map(h => {
-    const key = h.toLowerCase().replace(' ', '');
-    let val = j[key] || j[h.toLowerCase()] || '';
+    let val = j[h.toLowerCase()] || '';
     if (h === 'Title') val = j.title;
     if (h === 'Location') val = j.location;
     return `"${String(val).replace(/"/g,'""')}"`;
@@ -368,27 +360,42 @@ function exportCSV() {
   a.click();
 }
 
-
 async function loadSharedJobs() {
   try {
     const res = await fetch('./jobs.json?_=' + Date.now());
     if (!res.ok) throw new Error('Failed to fetch jobs.json');
     const shared = await res.json();
     let added = 0;
+    let updated = 0;
     shared.forEach(sj => {
-      if (!jobs.some(j => j.id === sj.id || (j.company === sj.company && j.title === sj.title))) {
+      let src = sj.source || 'shared';
+      if (String(src).toLowerCase().startsWith('email')) src = 'email';
+      const idx = jobs.findIndex(j => j.id === sj.id || (j.company === sj.company && j.title === sj.title));
+      if (idx < 0) {
         jobs.push({
           ...sj,
           status: sj.status || 'Researching',
           created: new Date().toISOString(),
-          source: sj.source || 'shared'
+          source: src
         });
         added++;
+      } else {
+        const cur = jobs[idx];
+        let changed = false;
+        if (src && src !== cur.source) { cur.source = src; changed = true; }
+        if (sj.closingDate && sj.closingDate !== cur.closingDate) { cur.closingDate = sj.closingDate; changed = true; }
+        if (sj.cv && !cur.cv) { cur.cv = sj.cv; changed = true; }
+        if (sj.cover && !cur.cover) { cur.cover = sj.cover; changed = true; }
+        if (sj.link && !cur.link) { cur.link = sj.link; changed = true; }
+        if (changed) updated++;
       }
     });
-    if (added > 0) {
+    if (added > 0 || updated > 0) {
       save();
-      alert(`Added ${added} new matching role(s).`);
+      const parts = [];
+      if (added) parts.push('Added ' + added + ' new role(s)');
+      if (updated) parts.push('Updated ' + updated + ' existing role(s)');
+      alert(parts.join('. ') + '.');
     } else {
       alert('No new roles found. All current matches are already in your list.');
     }
