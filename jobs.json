@@ -138,5 +138,53 @@
     "description": "Windows Server, AD/Group Policy, Azure, Intune, Entra ID, AVD, Windows 365, Microsoft 365. Escalations + projects for large enterprise clients.",
     "notes": "Strong Intune/Entra ID/M365/Azure match. Outside IR35 contract, mostly remote.",
     "source": "auto"
+  },
+  {
+    "id": "adecco-hybrid-cloud-m365",
+    "company": "Adecco",
+    "title": "Hybrid Cloud & Microsoft 365 Infrastructure Engineer",
+    "location": "Wembley / Brent, London – On-site (5 days)",
+    "link": "https://uk.linkedin.com/jobs/view/hybrid-cloud-microsoft-365-infrastructure-engineer-at-adecco-4503815250",
+    "salary": "£55,000 – £60,000",
+    "status": "Researching",
+    "description": "Hands-on ownership of hybrid infrastructure across on-prem, Azure and Microsoft 365. Administer Exchange Online, Teams, SharePoint, OneDrive, Intune and Entra ID. 3rd line support, Azure portal, Windows Server, VMware, networking.",
+    "notes": "Strong M365/Intune/Entra ID/Azure match. On-site Wembley. From LinkedIn job alert email.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "wanstor-senior-project-azure-m365",
+    "company": "Wanstor",
+    "title": "Senior Project Engineer (Azure/M365)",
+    "location": "London – Hybrid",
+    "link": "https://uk.linkedin.com/jobs/view/senior-project-engineer-azure-m365-at-wanstor-4504757189",
+    "salary": "£63,000 – £77,000 est.",
+    "status": "Researching",
+    "description": "Senior technical consultant / project engineer. Lead cloud adoption and infrastructure modernisation including Microsoft 365, Azure, Entra ID, Intune, Defender. Hands-on Microsoft stack, escalation, mentoring. Hybrid London.",
+    "notes": "Excellent senior M365/Azure/Entra ID/Intune match. Hybrid. From LinkedIn job alert email.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "allocatr-m365-specialist",
+    "company": "Allocatr Limited",
+    "title": "Microsoft 365 Specialist",
+    "location": "Remote (UK)",
+    "link": "https://uk.indeed.com/viewjob?jk=ff309352aee23267",
+    "salary": "Competitive",
+    "status": "Researching",
+    "description": "Subject matter expert on Microsoft 365 administration (Exchange Online, SharePoint, OneDrive, Teams, Intune, Entra ID), licensing, security and optimisation. Advise MSPs and IT teams. Remote-first SaaS role.",
+    "notes": "Strong M365/Intune/Entra ID match. Fully remote. From Indeed job match email.",
+    "source": "email-indeed"
+  },
+  {
+    "id": "virtuetech-m365-cloud-identity",
+    "company": "VirtueTech Recruitment Group (client: trading firm)",
+    "title": "Microsoft 365 Engineer, Cloud & Identity",
+    "location": "London City – Hybrid (3 days office post-probation)",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-365-engineer-cloud-identity-greenfield-site-trading-up-to-%C2%A3100-000-%2B-bonus-%2B-benefits-at-virtuetech-recruitment-group-4503811368",
+    "salary": "Up to £100,000 + bonus + benefits",
+    "status": "Researching",
+    "description": "Senior technical expertise across Azure, Active Directory, Entra ID, Microsoft 365 and Intune for greenfield site at trading firm. Identity, tenant configuration, endpoint integration, Conditional Access, MFA, Exchange, Teams, SharePoint.",
+    "notes": "Outstanding match on Entra ID / M365 / Intune / Azure / identity. High salary, hybrid London. From LinkedIn job alert email.",
+    "source": "email-linkedin"
   }
 ]
