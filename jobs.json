@@ -149,7 +149,7 @@
     "status": "Researching",
     "description": "Hands-on ownership of hybrid infrastructure across on-prem, Azure and Microsoft 365. Administer Exchange Online, Teams, SharePoint, OneDrive, Intune and Entra ID. 3rd line support, Azure portal, Windows Server, VMware, networking.",
     "notes": "Strong M365/Intune/Entra ID/Azure match. On-site Wembley. From LinkedIn job alert email.",
-    "source": "email-linkedin"
+    "source": "email"
   },
   {
     "id": "wanstor-senior-project-azure-m365",
@@ -161,7 +161,7 @@
     "status": "Researching",
     "description": "Senior technical consultant / project engineer. Lead cloud adoption and infrastructure modernisation including Microsoft 365, Azure, Entra ID, Intune, Defender. Hands-on Microsoft stack, escalation, mentoring. Hybrid London.",
     "notes": "Excellent senior M365/Azure/Entra ID/Intune match. Hybrid. From LinkedIn job alert email.",
-    "source": "email-linkedin"
+    "source": "email"
   },
   {
     "id": "allocatr-m365-specialist",
@@ -173,7 +173,7 @@
     "status": "Researching",
     "description": "Subject matter expert on Microsoft 365 administration (Exchange Online, SharePoint, OneDrive, Teams, Intune, Entra ID), licensing, security and optimisation. Advise MSPs and IT teams. Remote-first SaaS role.",
     "notes": "Strong M365/Intune/Entra ID match. Fully remote. From Indeed job match email.",
-    "source": "email-indeed"
+    "source": "email"
   },
   {
     "id": "virtuetech-m365-cloud-identity",
@@ -185,7 +185,7 @@
     "status": "Researching",
     "description": "Senior technical expertise across Azure, Active Directory, Entra ID, Microsoft 365 and Intune for greenfield site at trading firm. Identity, tenant configuration, endpoint integration, Conditional Access, MFA, Exchange, Teams, SharePoint.",
     "notes": "Outstanding match on Entra ID / M365 / Intune / Azure / identity. High salary, hybrid London. From LinkedIn job alert email.",
-    "source": "email-linkedin"
+    "source": "email"
   },
   {
     "id": "xoriant-infrastructure-m365",
@@ -197,7 +197,7 @@
     "status": "Researching",
     "description": "Design and implement secure infrastructure and Microsoft 365 solutions. Entra ID, Intune, Conditional Access, MFA, Defender, Purview, SharePoint, Teams, Exchange Online, PowerShell, Windows Server, VMware. Hybrid Canary Wharf.",
     "notes": "Strong M365 / Entra ID / Intune / security match. Contract Inside IR35. From LinkedIn job alert email.",
-    "source": "email-linkedin"
+    "source": "email"
   },
   {
     "id": "nigelfrank-senior-systems-m365-azure",
@@ -209,7 +209,7 @@
     "status": "Researching",
     "description": "Manage and enhance Microsoft 365 (Entra ID, Intune, Exchange Online). Azure infrastructure and migrations. Conditional Access, Purview, Sensitivity Labels, DLP. ~70% project / 30% BAU. Hybrid Central London.",
     "notes": "Excellent senior M365 / Intune / Entra ID / Azure match. Permanent hybrid. From LinkedIn job alert email.",
-    "source": "email-linkedin"
+    "source": "email"
   },
   {
     "id": "linsco-berkshire-m365-infra",
@@ -256,7 +256,7 @@
     "salary": "£60,000 - £65,000 + benefits/bonus",
     "status": "Researching",
     "description": "Lead management and modernisation of enterprise endpoint platforms. Deep expertise in Microsoft Intune, MECM/SCCM, Windows Autopilot, Active Directory, Group Policy, Entra ID. Drive adoption of modern endpoint management, co-management, migrations from MECM to Intune.",
-    "notes": "Excellent Intune/Autopilot/Entra ID match. Hybrid Slough, good salary. From web scan.",
+    "notes": "Excellent Intune/Autopilot/Entra ID match. Hybrid Sough, good salary. From web scan.",
     "source": "web-scan"
   },
   {
@@ -281,30 +281,6 @@
     "status": "Researching",
     "description": "Lead M365 and infrastructure projects for MSP customers. Hands-on Entra ID (Conditional Access, MFA, hybrid), Intune/Autopilot, Defender, Purview, Exchange, SharePoint, Teams. Senior escalation, mentoring, networking skills.",
     "notes": "Strong senior M365/Intune/Entra ID match for MSP work. Hybrid Reading with travel. From web scan.",
-    "source": "web-scan"
-  },
-  {
-    "id": "techresourcing-intune-entra-specialists",
-    "company": "Technology Resourcing (deep tech client)",
-    "title": "Microsoft Intune and Entra ID Specialists (x3 roles)",
-    "location": "London and/or Reading – Hybrid (40% office / 60% WFH)",
-    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
-    "salary": "Permanent and 6-month FTC options",
-    "status": "Researching",
-    "description": "Three specialist roles for a scaling deep tech company modernising workplace tech: 1) Senior Endpoint Engineer (Intune) permanent – own Intune, Autopilot, multi-platform (Windows/macOS/iOS/Linux), compliance, security baselines. 2) IAM Engineer (Entra ID) permanent – Conditional Access, MFA, PIM, identity governance. 3) Modern Workplace Deployment Engineer (Intune & Entra ID) 6-month FTC. Hybrid London/Reading.",
-    "notes": "Outstanding match across Intune, Autopilot, Entra ID, Conditional Access and PowerShell. Multiple role options, hybrid. From web scan.",
-    "source": "web-scan"
-  },
-  {
-    "id": "tria-senior-euc-remote",
-    "company": "TRIA",
-    "title": "Senior EUC Engineer",
-    "location": "UK Remote (occasional travel to London or Knutsford)",
-    "link": "https://uk.linkedin.com/jobs/view/senior-euc-engineer-at-tria-4502520391",
-    "salary": "Competitive (permanent)",
-    "status": "Researching",
-    "description": "Senior EUC / Modern Workplace role: administration and improvement of Microsoft 365, Entra ID, Active Directory, SharePoint. Develop and maintain endpoint management with Microsoft Intune and Autopilot. PowerShell automation. Occasional travel only.",
-    "notes": "Strong Intune/Autopilot/Entra ID/M365/PowerShell match. Mostly remote UK. From web scan.",
     "source": "web-scan"
   }
 ]
