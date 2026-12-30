@@ -429,6 +429,8 @@ function jobCard(j) {
     '<div class="actions">' +
     (j.link ? '<a href="' + escapeAttr(j.link) + '" target="_blank" rel="noopener"><button class="secondary" type="button">Open</button></a>' : '') +
     '<button type="button" onclick="editJob(\'' + escapeAttr(String(j.id)) + '\')">Edit</button>' +
+    '<button type="button" style="background:#22c55e;color:#052e16" onclick="generateCV(\'' + escapeAttr(String(j.id)) + '\')">Generate CV</button>' +
+    '<button type="button" style="background:#3b82f6;color:#fff" onclick="reviewCV(\'' + escapeAttr(String(j.id)) + '\')">Review CV</button>' +
     '<button type="button" class="danger" onclick="deleteJob(\'' + escapeAttr(String(j.id)) + '\')">Delete</button></div></div>';
 }
 
@@ -568,6 +570,21 @@ async function cleanStaleJobs() {
   render();
   setSync('Synced');
   alert('Removed ' + confirmedDead.length + ' stale jobs.');
+}
+
+
+function generateCV(id) {
+  const j = jobs.find(x => String(x.id) === String(id));
+  if (!j) return;
+  const desc = (j.description || '').slice(0, 1500);
+  const prompt = encodeURIComponent(`Create a tailored CV for Roger Taylor (Senior IT Contractor / Cloud & Infrastructure Specialist, Microsoft 365, Intune, Entra ID, PowerShell) for this role:\n\nCompany: ${j.company}\nTitle: ${j.title}\nLocation: ${j.location || ''}\n\nJob description:\n${desc}\n\nMake it ATS-friendly, highlight matching skills, and keep it professional. Output as structured Word-document content.`);
+  window.open('https://grok.x.ai/?q=' + prompt, '_blank');
+  alert('Opened Grok with a tailored CV prompt for ' + j.title + '. After generating, save the .docx into your OneDrive Applications/' + (j.company || 'Company') + ' folder.');
+}
+function reviewCV(id) {
+  const j = jobs.find(x => String(x.id) === String(id));
+  if (!j) return;
+  alert('Review CV for ' + j.title + ' at ' + j.company + '.\n\nCheck your OneDrive: Documents/CV/Applications/' + (j.company || 'Company') + '/ for the latest tailored file.\n\n(Full auto-open from the browser is limited; files are saved there by the bot.)');
 }
 
 function editJob(id) {
