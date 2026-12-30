@@ -218,5 +218,53 @@
     "description": "Hands-on senior role for local authority: implement, maintain and support Microsoft infrastructure across on-prem, cloud and hybrid. Third-line support, Windows Server/AD/DNS/DHCP/Hyper-V, Microsoft 365/Azure/Entra ID, Intune/SCCM/WSUS endpoint management, upgrades, migrations, projects. Rolling 3-month contract.",
     "notes": "Solid senior M365/Entra/Intune/Azure hybrid infrastructure match in public sector. Light hybrid Berkshire, contract rate. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "virtuetech-m365-cloud-identity-greenfield",
+    "company": "VirtueTech Recruitment Group (trading firm client)",
+    "title": "Microsoft 365 Engineer, Cloud & Identity | Greenfield Site",
+    "location": "London City (Bank/Moorgate) – Hybrid (3 days/week post probation)",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-365-engineer-cloud-identity-greenfield-site-trading-up-to-%C2%A3100-000-%2B-bonus-%2B-benefits-at-virtuetech-recruitment-group-4503822312",
+    "salary": "Up to £100,000 + bonus + benefits",
+    "status": "Researching",
+    "description": "Senior technical expertise for greenfield build at cross-asset trading firm moving to in-house IT. Design, build and operate Azure, Active Directory, Entra ID, Microsoft 365 (Exchange, Teams, SharePoint, OneDrive), Intune endpoint integration, Conditional Access, MFA. Join during major technology evolution and own the platform post-migration.",
+    "notes": "Outstanding high-salary greenfield M365/Entra ID/Intune/Azure match in trading environment. Hybrid London City. From LinkedIn email alert.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "boe-lead-m365-digital-workplace",
+    "company": "Bank of England",
+    "title": "Lead M365 Engineer in DIGITAL WORKPLACE",
+    "location": "City of London / Leeds – Permanent",
+    "link": "https://uk.linkedin.com/jobs/view/lead-m365-engineer-in-digital-workplace-at-bank-of-england-4502956418",
+    "salary": "£71,680 – £80,640 (London)",
+    "status": "Researching",
+    "description": "Senior technical leadership in Digital Workplace Communications and Collaboration product team. Own engineering standards, technical roadmaps for M365 platforms (SharePoint Online, OneDrive, Teams, hybrid identity, Purview data lifecycle/records/info protection). Mentoring, quality, security, operability across squads.",
+    "notes": "Strong senior M365 leadership role at Bank of England with Purview and hybrid identity focus. Permanent, London/Leeds. From LinkedIn email.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "fitch-endpoint-engineer",
+    "company": "Fitch Ratings / Fitch Group",
+    "title": "Endpoint Engineer",
+    "location": "London – Hybrid (2-3 days/week)",
+    "link": "https://careers.fitch.group/job/London-Endpoint-Engineer/1432859433/",
+    "salary": "Competitive (est. mid-senior)",
+    "status": "Researching",
+    "description": "Technical owner of application, agent and scanner layer on Windows endpoints. Packaging/deployment with Intune, MECM, PSADT; Autopilot, compliance, Entra ID, configuration profiles, agent lifecycle (CrowdStrike etc.). Tier 2/3 support and standards.",
+    "notes": "Solid hands-on Intune/MECM/Autopilot/endpoint packaging match at financial information firm. Hybrid London. From LinkedIn email alert.",
+    "source": "email-linkedin"
+  },
+  {
+    "id": "circle-senior-m365-tadley",
+    "company": "Circle Recruitment (MSP client)",
+    "title": "Senior Microsoft 365 Engineer",
+    "location": "Tadley – Office-based with regular client visits",
+    "link": "https://www.itjobswatch.co.uk/find/Microsoft-365-jobs-in-Tadley",
+    "salary": "£50,000 – £60,000 DoE + benefits",
+    "status": "Researching",
+    "description": "Senior M365 Engineer at established MSP. Lead projects, third-line escalations for M365/Entra ID/endpoint, client-facing consultancy. Strong Entra ID (Conditional Access, MFA, hybrid), Intune/Autopilot, Defender/Purview. Driving licence essential, travel to sites (e.g. Abingdon).",
+    "notes": "Strong senior M365/Entra/Intune MSP delivery match. Office-based Tadley with travel. From web scan.",
+    "source": "web-scan"
   }
 ]
