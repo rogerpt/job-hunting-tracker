@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Hunting Tracker – Skill Match Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 <style>
   :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #e2e8f0; --muted: #94a3b8; --good: #22c55e; --med: #eab308; --low: #ef4444; }
   * { box-sizing: border-box; }
@@ -17,10 +19,11 @@
   h2 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
   label { display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted); }
   input, select, textarea { width: 100%; padding: 0.5rem 0.7rem; margin-bottom: 0.8rem; background: #0f172a; border: 1px solid #475569; border-radius: 6px; color: var(--text); font-size: 0.95rem; }
-  textarea { min-height: 80px; resize: vertical; }
+  textarea { min-height: 70px; resize: vertical; }
   button { background: var(--accent); color: #0f172a; border: none; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
   button.secondary { background: #334155; color: var(--text); }
   button.danger { background: var(--low); color: white; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
   .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
   .skill { background: #334155; padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.8rem; cursor: pointer; user-select: none; }
   .skill.active { background: var(--accent); color: #0f172a; }
@@ -40,19 +43,58 @@
   .section-title:first-child { margin-top: 0; }
   .job.email { border-left: 3px solid #a78bfa; }
   .source-badge { font-size: 0.7rem; padding: 0.15rem 0.45rem; border-radius: 999px; background: #4c1d95; color: #e9d5ff; margin-left: 0.35rem; }
+  .auth-banner { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; max-width: 420px; margin: 3rem auto; }
+  .user-chip { font-size: 0.85rem; color: var(--muted); }
+  .sync-ok { color: var(--good); font-size: 0.8rem; }
+  .awaiting { border-left: 3px solid var(--med); }
+  .meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+  #app { display: none; }
+  #authGate { display: none; }
+  #configMissing { display: none; max-width: 560px; margin: 3rem auto; }
 </style>
 </head>
 <body>
 <header>
   <h1>Job Hunting Tracker</h1>
-  <div>
+  <div id="headerActions" style="display:none; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+    <span class="user-chip" id="userEmail"></span>
+    <span class="sync-ok" id="syncStatus"></span>
     <button onclick="exportCSV()">Export CSV</button>
     <button class="secondary" onclick="loadSharedJobs()">Search / Refresh Jobs</button>
     <button class="secondary" onclick="document.getElementById('skillsModal').style.display='block'">Edit Skills</button>
+    <button class="secondary" onclick="signOut()">Sign out</button>
   </div>
 </header>
 
-<div class="container">
+<div id="configMissing" class="container">
+  <div class="card">
+    <h2>Connect Supabase</h2>
+    <p>Multi-device sync needs your Supabase project keys.</p>
+    <ol>
+      <li>Create a free project at <a href="https://supabase.com" target="_blank" style="color:var(--accent)">supabase.com</a></li>
+      <li>Run <code>supabase/schema.sql</code> in the SQL Editor</li>
+      <li>Copy Project URL + anon key into <code>config.js</code> (see <code>config.example.js</code>)</li>
+      <li>Redeploy / refresh this page</li>
+    </ol>
+    <p><small>Full steps: SUPABASE_SETUP.md in the repo</small></p>
+  </div>
+</div>
+
+<div id="authGate" class="auth-banner">
+  <h2>Sign in</h2>
+  <p><small>Same email on phone and laptop keeps your applications in sync.</small></p>
+  <label>Email</label>
+  <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+  <label>Password</label>
+  <input id="authPassword" type="password" placeholder="Min 6 characters" autocomplete="current-password">
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+    <button type="button" onclick="signIn()">Sign in</button>
+    <button type="button" class="secondary" onclick="signUp()">Create account</button>
+  </div>
+  <p id="authMsg" style="margin-top:0.8rem;font-size:0.9rem;color:var(--muted)"></p>
+</div>
+
+<div id="app" class="container">
   <div class="grid">
     <div class="card">
       <h2>Add / Edit Job</h2>
@@ -79,8 +121,22 @@
           <option value="email">Email</option>
           <option value="auto">Auto search</option>
           <option value="seed">Seed</option>
+          <option value="web-scan">Web scan</option>
         </select>
-        <label>Job Description / Requirements (paste to help match)</label>
+        <label>Applied date</label>
+        <input id="appliedAt" type="date">
+        <label>Response</label>
+        <select id="responseStatus">
+          <option value="none">No response yet</option>
+          <option value="acknowledged">Acknowledged</option>
+          <option value="interview">Interview</option>
+          <option value="rejected">Rejected</option>
+          <option value="offer">Offer</option>
+          <option value="withdrawn">Withdrawn</option>
+        </select>
+        <label>Response / reply notes</label>
+        <textarea id="responseNotes" placeholder="Who replied, next steps…"></textarea>
+        <label>Job Description / Requirements</label>
         <textarea id="description" placeholder="Paste key requirements here..."></textarea>
         <label>Your Notes</label>
         <textarea id="notes"></textarea>
@@ -116,17 +172,24 @@
           <option value="email">From email</option>
           <option value="other">Not email</option>
         </select>
+        <select id="filterResponse" onchange="render()">
+          <option value="">All responses</option>
+          <option value="awaiting">Applied – awaiting reply</option>
+          <option value="none">No response logged</option>
+          <option value="interview">Interview</option>
+          <option value="rejected">Rejected</option>
+          <option value="offer">Offer</option>
+        </select>
       </div>
       <div id="jobList" class="job-list"></div>
     </div>
   </div>
 </div>
 
-<!-- Skills Modal -->
 <div id="skillsModal" style="display:none; position:fixed; inset:0; background:#0008; align-items:center; justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
   <div class="card" style="width:min(500px,90%); max-height:80vh; overflow:auto" onclick="event.stopPropagation()">
     <h2>Your Skills Profile</h2>
-    <p><small>Click to toggle. These are used for match scoring.</small></p>
+    <p><small>Click to toggle. Used for match scoring. Saved to your account.</small></p>
     <div id="skillList" class="skills"></div>
     <label>Add new skill</label>
     <div style="display:flex;gap:0.5rem">
@@ -144,52 +207,188 @@ const DEFAULT_SKILLS = [
   "ISO 27001","GDPR","Zero Trust","Teams","Exchange Online","Power Automate"
 ];
 
-let skills = JSON.parse(localStorage.getItem('skills') || JSON.stringify(DEFAULT_SKILLS));
-let jobs = JSON.parse(localStorage.getItem('jobs') || '[]');
+let supabase = null;
+let session = null;
+let skills = [...DEFAULT_SKILLS];
+let jobs = [];
 
-if (jobs.length === 0) {
-  jobs.push({
-    id: Date.now(),
-    company: "Reply",
-    title: "Senior ICT Infrastructure Engineer",
-    location: "UK / Hybrid (travel to offices)",
-    link: "https://www.reply.com/en/about/careers/uk/job-application/JO-SF-11357",
-    salary: "£60-80k est.",
-    status: "Preparing",
-    description: "Own Microsoft 365, Intune, Entra ID, Purview, Conditional Access, endpoint security. New tenant build, Zero Trust, PowerShell, Graph API, Terraform preferred. SC clearance. Hands-on 1st-3rd line.",
-    notes: "Strong match on Intune / Entra ID / Purview / PowerShell. Gap: Autopilot depth, SC clearance.",
-    created: new Date().toISOString()
-  });
-  save();
+function hasConfig() {
+  return !!(window.SUPABASE_URL && window.SUPABASE_ANON_KEY &&
+    !String(window.SUPABASE_URL).includes('YOUR_PROJECT') &&
+    !String(window.SUPABASE_ANON_KEY).includes('YOUR_ANON'));
 }
 
-function save() {
-  localStorage.setItem('skills', JSON.stringify(skills));
-  localStorage.setItem('jobs', JSON.stringify(jobs));
+function initClient() {
+  if (!hasConfig()) return null;
+  return window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+}
+
+function showGate() {
+  document.getElementById('configMissing').style.display = hasConfig() ? 'none' : 'block';
+  document.getElementById('authGate').style.display = hasConfig() && !session ? 'block' : 'none';
+  document.getElementById('app').style.display = session ? 'block' : 'none';
+  document.getElementById('headerActions').style.display = session ? 'flex' : 'none';
+  if (session) {
+    document.getElementById('userEmail').textContent = session.user.email || '';
+  }
+}
+
+function setSync(msg) {
+  const el = document.getElementById('syncStatus');
+  if (el) el.textContent = msg || '';
+}
+
+async function signUp() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const msg = document.getElementById('authMsg');
+  if (!email || password.length < 6) {
+    msg.textContent = 'Enter email and a password of at least 6 characters.';
+    return;
+  }
+  const { error } = await supabase.auth.signUp({ email, password });
+  msg.textContent = error ? error.message : 'Account created. You can sign in now (check email if confirmation is required).';
+}
+
+async function signIn() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const msg = document.getElementById('authMsg');
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.textContent = error.message;
+    return;
+  }
+  session = data.session;
+  msg.textContent = '';
+  showGate();
+  await loadFromCloud();
+}
+
+async function signOut() {
+  await supabase.auth.signOut();
+  session = null;
+  jobs = [];
+  showGate();
+}
+
+function rowToJob(r) {
+  return {
+    id: r.id,
+    company: r.company || '',
+    title: r.title || '',
+    location: r.location || '',
+    link: r.link || '',
+    salary: r.salary || '',
+    status: r.status || 'Researching',
+    source: r.source || 'manual',
+    description: r.description || '',
+    notes: r.notes || '',
+    closingDate: r.closing_date || null,
+    appliedAt: r.applied_at ? String(r.applied_at).slice(0, 10) : '',
+    responseStatus: r.response_status || 'none',
+    responseNotes: r.response_notes || '',
+    lastContactAt: r.last_contact_at || null,
+    cv: r.cv || null,
+    cover: r.cover || null,
+    created: r.created_at || null
+  };
+}
+
+function jobToRow(j) {
+  return {
+    id: String(j.id),
+    user_id: session.user.id,
+    company: j.company || '',
+    title: j.title || '',
+    location: j.location || '',
+    link: j.link || '',
+    salary: j.salary || '',
+    status: j.status || 'Researching',
+    source: j.source || 'manual',
+    description: j.description || '',
+    notes: j.notes || '',
+    closing_date: j.closingDate || null,
+    applied_at: j.appliedAt ? new Date(j.appliedAt).toISOString() : null,
+    response_status: j.responseStatus || 'none',
+    response_notes: j.responseNotes || '',
+    last_contact_at: j.lastContactAt || null,
+    cv: j.cv || null,
+    cover: j.cover || null
+  };
+}
+
+async function loadFromCloud() {
+  if (!session) return;
+  setSync('Loading…');
+  const { data, error } = await supabase
+    .from('jobs')
+    .select('*')
+    .order('updated_at', { ascending: false });
+  if (error) {
+    setSync('Load failed');
+    console.error(error);
+    alert('Could not load jobs: ' + error.message);
+    return;
+  }
+  jobs = (data || []).map(rowToJob);
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('skills')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+  if (profile && Array.isArray(profile.skills) && profile.skills.length) {
+    skills = profile.skills;
+  }
+  renderSkills();
+  render();
+  setSync('Synced');
+}
+
+async function upsertJob(j) {
+  const row = jobToRow(j);
+  const { error } = await supabase.from('jobs').upsert(row, { onConflict: 'user_id,id' });
+  if (error) throw error;
+}
+
+async function deleteJobCloud(id) {
+  const { error } = await supabase.from('jobs').delete().eq('id', String(id)).eq('user_id', session.user.id);
+  if (error) throw error;
+}
+
+async function saveSkillsCloud() {
+  const { error } = await supabase.from('profiles').upsert({
+    user_id: session.user.id,
+    skills
+  }, { onConflict: 'user_id' });
+  if (error) console.error(error);
 }
 
 function renderSkills() {
   const el = document.getElementById('skillList');
   el.innerHTML = skills.map(s => `<span class="skill active" onclick="toggleSkill(this)">${s}</span>`).join('');
 }
-function toggleSkill(el) {
+
+async function toggleSkill(el) {
   el.classList.toggle('active');
   skills = [...document.querySelectorAll('#skillList .skill.active')].map(e => e.textContent);
-  save();
+  await saveSkillsCloud();
   render();
 }
-function addSkill() {
+
+async function addSkill() {
   const v = document.getElementById('newSkill').value.trim();
   if (v && !skills.includes(v)) {
     skills.push(v);
     document.getElementById('newSkill').value = '';
     renderSkills();
-    save();
+    await saveSkillsCloud();
   }
 }
 
 function scoreJob(job) {
-  const text = (job.description + ' ' + job.title + ' ' + job.notes).toLowerCase();
+  const text = ((job.description || '') + ' ' + (job.title || '') + ' ' + (job.notes || '')).toLowerCase();
   const activeSkills = skills.map(s => s.toLowerCase());
   const matches = activeSkills.filter(s => text.includes(s));
   const pct = Math.round((matches.length / Math.max(activeSkills.length, 1)) * 100);
@@ -203,31 +402,56 @@ function isEmailSource(j) {
   return String(j.source || '').toLowerCase().startsWith('email');
 }
 
+function isAwaiting(j) {
+  return (j.status === 'Applied' || j.status === 'Preparing') &&
+    (!j.responseStatus || j.responseStatus === 'none');
+}
+
 function jobCard(j) {
   const sc = scoreJob(j);
   const isEmail = isEmailSource(j);
+  const awaiting = isAwaiting(j);
+  const respLabel = {
+    none: 'No reply yet',
+    acknowledged: 'Acknowledged',
+    interview: 'Interview',
+    rejected: 'Rejected',
+    offer: 'Offer',
+    withdrawn: 'Withdrawn'
+  }[j.responseStatus || 'none'] || j.responseStatus;
   return `
-    <div class="job${isEmail ? ' email' : ''}">
+    <div class="job${isEmail ? ' email' : ''}${awaiting ? ' awaiting' : ''}">
       <div class="job-header">
         <div>
-          <strong>${j.title}</strong> at <strong>${j.company}</strong>
+          <strong>${escapeHtml(j.title)}</strong> at <strong>${escapeHtml(j.company)}</strong>
           ${isEmail ? '<span class="source-badge">Email</span>' : ''}<br>
-          <small>${j.location || ''} ${j.salary ? '· ' + j.salary : ''} ${j.closingDate ? '· Closes ' + j.closingDate : ''}</small>
+          <small>${escapeHtml(j.location || '')} ${j.salary ? '· ' + escapeHtml(j.salary) : ''} ${j.closingDate ? '· Closes ' + j.closingDate : ''}</small>
+          <div class="meta-line">
+            ${j.appliedAt ? 'Applied ' + j.appliedAt + ' · ' : ''}
+            Response: ${escapeHtml(respLabel)}
+          </div>
         </div>
         <div style="text-align:right">
           <span class="match ${sc.level}">${sc.pct}% match</span><br>
-          <span class="status">${j.status}</span>
+          <span class="status">${escapeHtml(j.status)}</span>
         </div>
       </div>
-      <p style="margin:0.6rem 0 0.3rem;font-size:0.9rem">${(j.notes || '').substring(0,180)}${j.notes && j.notes.length>180?'…':''}</p>
+      <p style="margin:0.6rem 0 0.3rem;font-size:0.9rem">${escapeHtml((j.notes || j.responseNotes || '').substring(0,180))}${(j.notes || j.responseNotes || '').length>180?'…':''}</p>
       <div class="actions">
-        ${j.link ? `<a href="${j.link}" target="_blank"><button class="secondary" type="button">Open</button></a>` : ''}
-        ${j.cv ? `<a href="${j.cv}" target="_blank" download><button class="secondary" type="button">CV</button></a>` : ''}
-        ${j.cover ? `<a href="${j.cover}" target="_blank" download><button class="secondary" type="button">Cover</button></a>` : ''}
-        <button type="button" onclick="editJob('${j.id}')">Edit</button>
-        <button type="button" class="danger" onclick="deleteJob('${j.id}')">Delete</button>
+        ${j.link ? `<a href="${escapeAttr(j.link)}" target="_blank" rel="noopener"><button class="secondary" type="button">Open</button></a>` : ''}
+        ${j.cv ? `<a href="${escapeAttr(j.cv)}" target="_blank" download><button class="secondary" type="button">CV</button></a>` : ''}
+        ${j.cover ? `<a href="${escapeAttr(j.cover)}" target="_blank" download><button class="secondary" type="button">Cover</button></a>` : ''}
+        <button type="button" onclick="editJob('${escapeAttr(String(j.id))}')">Edit</button>
+        <button type="button" class="danger" onclick="deleteJob('${escapeAttr(String(j.id))}')">Delete</button>
       </div>
     </div>`;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+}
+function escapeAttr(s) {
+  return String(s || '').replace(/"/g, '"');
 }
 
 function render() {
@@ -236,6 +460,7 @@ function render() {
   const mt = document.getElementById('filterMatch').value;
   const sort = document.getElementById('sortBy')?.value || 'latest';
   const srcFilter = document.getElementById('filterSource')?.value || '';
+  const respFilter = document.getElementById('filterResponse')?.value || '';
 
   let filtered = jobs.filter(j => {
     if (j.closingDate) {
@@ -244,7 +469,7 @@ function render() {
       today.setHours(0, 0, 0, 0);
       if (closing < today) return false;
     }
-    const text = `${j.company} ${j.title} ${j.notes} ${j.description}`.toLowerCase();
+    const text = `${j.company} ${j.title} ${j.notes} ${j.description} ${j.responseNotes}`.toLowerCase();
     if (q && !text.includes(q)) return false;
     if (st && j.status !== st) return false;
     const sc = scoreJob(j);
@@ -252,27 +477,26 @@ function render() {
     const isEmail = isEmailSource(j);
     if (srcFilter === 'email' && !isEmail) return false;
     if (srcFilter === 'other' && isEmail) return false;
+    if (respFilter === 'awaiting' && !isAwaiting(j)) return false;
+    if (respFilter && respFilter !== 'awaiting' && (j.responseStatus || 'none') !== respFilter) return false;
     return true;
   });
 
   filtered.sort((a, b) => {
     if (sort === 'match') return scoreJob(b).pct - scoreJob(a).pct;
-    if (sort === 'date') {
-      return new Date(b.created || 0).getTime() - new Date(a.created || 0).getTime();
-    }
+    if (sort === 'date') return new Date(b.created || 0) - new Date(a.created || 0);
     if (sort === 'company') return (a.company || '').localeCompare(b.company || '');
     return jobs.indexOf(b) - jobs.indexOf(a);
   });
 
   const list = document.getElementById('jobList');
   if (filtered.length === 0) {
-    list.innerHTML = '<p style="color:#94a3b8">No jobs match the filters. Add one on the left.</p>';
+    list.innerHTML = '<p style="color:#94a3b8">No jobs match the filters. Use Search / Refresh Jobs to import roles, or add one on the left.</p>';
     return;
   }
 
   const emailJobs = filtered.filter(isEmailSource);
   const otherJobs = filtered.filter(j => !isEmailSource(j));
-
   let html = '';
   if (emailJobs.length) {
     html += `<div class="section-title">From email <small style="color:var(--muted);font-weight:normal">(${emailJobs.length})</small></div>`;
@@ -285,35 +509,48 @@ function render() {
   list.innerHTML = html;
 }
 
-document.getElementById('jobForm').onsubmit = e => {
+document.getElementById('jobForm').onsubmit = async e => {
   e.preventDefault();
+  if (!session) return;
   const id = document.getElementById('jobId').value;
   const existing = id ? jobs.find(j => String(j.id) === String(id)) : null;
+  const status = document.getElementById('status').value;
+  let appliedAt = document.getElementById('appliedAt').value;
+  if ((status === 'Applied' || status === 'Interview' || status === 'Offer') && !appliedAt) {
+    appliedAt = new Date().toISOString().slice(0, 10);
+  }
   const job = {
-    id: id || Date.now(),
+    id: id || ('job-' + Date.now()),
     company: document.getElementById('company').value,
     title: document.getElementById('title').value,
     location: document.getElementById('location').value,
     link: document.getElementById('link').value,
     salary: document.getElementById('salary').value,
-    status: document.getElementById('status').value,
+    status,
     source: document.getElementById('source').value || 'manual',
     description: document.getElementById('description').value,
     notes: document.getElementById('notes').value,
-    created: existing?.created || new Date().toISOString(),
-    cv: existing?.cv,
-    cover: existing?.cover,
-    closingDate: existing?.closingDate
+    appliedAt,
+    responseStatus: document.getElementById('responseStatus').value || 'none',
+    responseNotes: document.getElementById('responseNotes').value,
+    closingDate: existing?.closingDate || null,
+    cv: existing?.cv || null,
+    cover: existing?.cover || null,
+    created: existing?.created || new Date().toISOString()
   };
-  if (id) {
-    const i = jobs.findIndex(j => String(j.id) === String(id));
-    if (i >= 0) jobs[i] = job;
-  } else {
-    jobs.unshift(job);
+  try {
+    setSync('Saving…');
+    await upsertJob(job);
+    const i = jobs.findIndex(j => String(j.id) === String(job.id));
+    if (i >= 0) jobs[i] = job; else jobs.unshift(job);
+    resetForm();
+    render();
+    setSync('Synced');
+  } catch (err) {
+    console.error(err);
+    alert('Save failed: ' + err.message);
+    setSync('Save failed');
   }
-  save();
-  resetForm();
-  render();
 };
 
 function editJob(id) {
@@ -327,57 +564,80 @@ function editJob(id) {
   document.getElementById('salary').value = j.salary || '';
   document.getElementById('status').value = j.status;
   document.getElementById('source').value = j.source || 'manual';
+  document.getElementById('appliedAt').value = j.appliedAt || '';
+  document.getElementById('responseStatus').value = j.responseStatus || 'none';
+  document.getElementById('responseNotes').value = j.responseNotes || '';
   document.getElementById('description').value = j.description || '';
   document.getElementById('notes').value = j.notes || '';
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
 
-function deleteJob(id) {
-  if (confirm('Delete this job?')) {
+async function deleteJob(id) {
+  if (!confirm('Delete this job?')) return;
+  try {
+    await deleteJobCloud(id);
     jobs = jobs.filter(j => String(j.id) !== String(id));
-    save();
     render();
+    setSync('Synced');
+  } catch (err) {
+    alert('Delete failed: ' + err.message);
   }
 }
 
 function resetForm() {
   document.getElementById('jobForm').reset();
   document.getElementById('jobId').value = '';
+  document.getElementById('responseStatus').value = 'none';
 }
 
 function exportCSV() {
-  const headers = ['Company','Title','Location','Salary','Status','Link','Notes','Description','Created'];
-  const rows = jobs.map(j => headers.map(h => {
-    let val = j[h.toLowerCase()] || '';
-    if (h === 'Title') val = j.title;
-    if (h === 'Location') val = j.location;
-    return `"${String(val).replace(/"/g,'""')}"`;
-  }).join(','));
+  const headers = ['Company','Title','Location','Salary','Status','Source','Applied','Response','ResponseNotes','Link','Notes'];
+  const rows = jobs.map(j => [
+    j.company, j.title, j.location, j.salary, j.status, j.source,
+    j.appliedAt, j.responseStatus, j.responseNotes, j.link, j.notes
+  ].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(','));
   const csv = [headers.join(','), ...rows].join('\n');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   a.download = 'job-tracker.csv';
   a.click();
 }
 
 async function loadSharedJobs() {
+  if (!session) return;
   try {
+    setSync('Refreshing…');
     const res = await fetch('./jobs.json?_=' + Date.now());
     if (!res.ok) throw new Error('Failed to fetch jobs.json');
     const shared = await res.json();
     let added = 0;
     let updated = 0;
-    shared.forEach(sj => {
+    for (const sj of shared) {
       let src = sj.source || 'shared';
       if (String(src).toLowerCase().startsWith('email')) src = 'email';
       const idx = jobs.findIndex(j => j.id === sj.id || (j.company === sj.company && j.title === sj.title));
       if (idx < 0) {
-        jobs.push({
-          ...sj,
+        const job = {
+          id: sj.id,
+          company: sj.company,
+          title: sj.title,
+          location: sj.location || '',
+          link: sj.link || '',
+          salary: sj.salary || '',
           status: sj.status || 'Researching',
-          created: new Date().toISOString(),
-          source: src
-        });
+          source: src,
+          description: sj.description || '',
+          notes: sj.notes || '',
+          closingDate: sj.closingDate || null,
+          appliedAt: '',
+          responseStatus: 'none',
+          responseNotes: '',
+          cv: sj.cv || null,
+          cover: sj.cover || null,
+          created: new Date().toISOString()
+        };
+        await upsertJob(job);
+        jobs.push(job);
         added++;
       } else {
         const cur = jobs[idx];
@@ -387,27 +647,43 @@ async function loadSharedJobs() {
         if (sj.cv && !cur.cv) { cur.cv = sj.cv; changed = true; }
         if (sj.cover && !cur.cover) { cur.cover = sj.cover; changed = true; }
         if (sj.link && !cur.link) { cur.link = sj.link; changed = true; }
-        if (changed) updated++;
+        if (changed) {
+          await upsertJob(cur);
+          updated++;
+        }
       }
-    });
-    if (added > 0 || updated > 0) {
-      save();
-      const parts = [];
-      if (added) parts.push('Added ' + added + ' new role(s)');
-      if (updated) parts.push('Updated ' + updated + ' existing role(s)');
-      alert(parts.join('. ') + '.');
-    } else {
-      alert('No new roles found. All current matches are already in your list.');
     }
+    render();
+    setSync('Synced');
+    const parts = [];
+    if (added) parts.push('Added ' + added + ' new role(s)');
+    if (updated) parts.push('Updated ' + updated);
+    alert(parts.length ? parts.join('. ') + '.' : 'No new roles found.');
   } catch (e) {
     console.error(e);
-    alert('Could not refresh jobs. Check that jobs.json is available.');
+    setSync('Refresh failed');
+    alert('Could not refresh jobs: ' + e.message);
   }
-  render();
 }
 
-renderSkills();
-loadSharedJobs();
+async function boot() {
+  if (!hasConfig()) {
+    showGate();
+    return;
+  }
+  supabase = initClient();
+  const { data: { session: s } } = await supabase.auth.getSession();
+  session = s;
+  showGate();
+  if (session) await loadFromCloud();
+  supabase.auth.onAuthStateChange(async (_event, s2) => {
+    session = s2;
+    showGate();
+    if (session) await loadFromCloud();
+  });
+}
+
+boot();
 </script>
 </body>
 </html>
