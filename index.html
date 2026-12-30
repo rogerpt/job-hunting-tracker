@@ -51,6 +51,23 @@
   #app { display: none; }
   #authGate { display: none; }
   #configMissing { display: none; max-width: 560px; margin: 3rem auto; }
+  #jobFormCard { }
+  @media (max-width: 900px) {
+    #jobFormCard { display: none; }
+    #jobFormCard.open {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      overflow: auto;
+      margin: 0;
+      border-radius: 0;
+      max-width: none;
+    }
+    .add-job-btn { display: inline-flex !important; }
+  }
+  .add-job-btn { display: none; }
+
 </style>
 </head>
 <body>
@@ -61,6 +78,7 @@
     <span class="sync-ok" id="syncStatus"></span>
     <button onclick="exportCSV()">Export CSV</button>
     <button style="background:#22c55e;color:#052e16" onclick="loadSharedJobs()">Search / Refresh Jobs</button>
+    <button class="add-job-btn" style="background:#38bdf8;color:#0f172a" onclick="openJobForm()">Add Job</button>
     <button style="background:#3b82f6;color:#fff" onclick="document.getElementById('skillsModal').style.display='block'">Edit Skills</button>
     <button style="background:#ef4444;color:#fff" onclick="signOut()">Sign out</button>
   </div>
@@ -95,8 +113,8 @@
 
 <div id="app" class="container">
   <div class="grid">
-    <div class="card">
-      <h2>Add / Edit Job</h2>
+    <div class="card" id="jobFormCard">
+      <h2 style="display:flex;justify-content:space-between;align-items:center">Add / Edit Job <button type="button" class="secondary" style="padding:0.3rem 0.6rem;font-size:0.8rem" onclick="closeJobForm()">Close</button></h2>
       <form id="jobForm">
         <input type="hidden" id="jobId">
         <label>Company</label><input id="company" required>
@@ -490,16 +508,25 @@ if (_jobForm) _jobForm.onsubmit = async e => {
     await upsertJob(job);
     const i = jobs.findIndex(j => String(j.id) === String(job.id));
     if (i >= 0) jobs[i] = job; else jobs.unshift(job);
-    resetForm(); render(); setSync('Synced');
+    resetForm(); closeJobForm(); render(); setSync('Synced');
   } catch (err) {
     alert('Save failed: ' + err.message);
     setSync('Save failed');
   }
 };
 
+function openJobForm() {
+  const card = document.getElementById('jobFormCard');
+  if (card) { card.classList.add('open'); window.scrollTo(0,0); }
+}
+function closeJobForm() {
+  const card = document.getElementById('jobFormCard');
+  if (card) card.classList.remove('open');
+}
 function editJob(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
+  openJobForm();
   document.getElementById('jobId').value = j.id;
   document.getElementById('company').value = j.company;
   document.getElementById('title').value = j.title;
@@ -526,6 +553,7 @@ async function deleteJob(id) {
 }
 
 function resetForm() {
+  closeJobForm();
   document.getElementById('jobForm').reset();
   document.getElementById('jobId').value = '';
   document.getElementById('responseStatus').value = 'none';
