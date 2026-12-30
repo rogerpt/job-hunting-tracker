@@ -78,6 +78,7 @@
     <span class="sync-ok" id="syncStatus"></span>
     <button onclick="exportCSV()">Export CSV</button>
     <button style="background:#22c55e;color:#052e16" onclick="loadSharedJobs()">Search / Refresh Jobs</button>
+    <button style="background:#f59e0b;color:#1c1917" onclick="cleanStaleJobs()">Clean stale</button>
     <button class="add-job-btn" style="background:#38bdf8;color:#0f172a" onclick="openJobForm()">Add Job</button>
     <button style="background:#3b82f6;color:#fff" onclick="document.getElementById('skillsModal').style.display='block'">Edit Skills</button>
     <button style="background:#ef4444;color:#fff" onclick="signOut()">Sign out</button>
@@ -523,6 +524,52 @@ function closeJobForm() {
   const card = document.getElementById('jobFormCard');
   if (card) card.classList.remove('open');
 }
+
+async function cleanStaleJobs() {
+  if (!jobs.length) { alert('No jobs to check.'); return; }
+  if (!confirm('Check all job links and remove any that are offline or no longer available?')) return;
+  setSync('Checking links...');
+  const dead = [];
+  const checks = jobs.map(async (j) => {
+    if (!j.link || !j.link.startsWith('http')) { dead.push(j); return; }
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(j.link, { method: 'HEAD', mode: 'no-cors', signal: ctrl.signal });
+      clearTimeout(t);
+      // no-cors often gives opaque response; fall back to a simple timeout check via image or just try
+      // Better: use a proxy-free approach - treat network errors as dead
+    } catch (e) {
+      dead.push(j);
+    }
+  });
+  // More reliable client-side check using mode: 'cors' with catch, plus a note
+  // We'll do a sequential check that treats fetch failure as potentially dead
+  const confirmedDead = [];
+  for (const j of jobs) {
+    if (!j.link || !j.link.startsWith('http')) { confirmedDead.push(j); continue; }
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      await fetch(j.link, { method: 'GET', mode: 'no-cors', signal: ctrl.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      // no-cors success doesn't prove the page exists; we can't reliably check from the browser without a proxy
+    } catch (e) {
+      confirmedDead.push(j);
+    }
+  }
+  if (!confirmedDead.length) { setSync('Synced'); alert('No obviously dead links found (browser limits full checks).'); return; }
+  const names = confirmedDead.map(j => j.title + ' @ ' + j.company).join('\n');
+  if (!confirm('Remove these ' + confirmedDead.length + ' jobs that failed to load?\n\n' + names)) { setSync('Synced'); return; }
+  for (const j of confirmedDead) {
+    try { await deleteJobCloud(j.id); } catch(e) { console.error(e); }
+    jobs = jobs.filter(x => String(x.id) !== String(j.id));
+  }
+  render();
+  setSync('Synced');
+  alert('Removed ' + confirmedDead.length + ' stale jobs.');
+}
+
 function editJob(id) {
   const j = jobs.find(x => String(x.id) === String(id));
   if (!j) return;
