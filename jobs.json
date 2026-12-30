@@ -282,5 +282,29 @@
     "description": "Lead M365 and infrastructure projects for MSP customers. Hands-on Entra ID (Conditional Access, MFA, hybrid), Intune/Autopilot, Defender, Purview, Exchange, SharePoint, Teams. Senior escalation, mentoring, networking skills.",
     "notes": "Strong senior M365/Intune/Entra ID match for MSP work. Hybrid Reading with travel. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "techresourcing-intune-entra-specialists",
+    "company": "Technology Resourcing (deep tech client)",
+    "title": "Microsoft Intune and Entra ID Specialists (x3 roles)",
+    "location": "London and/or Reading – Hybrid (40% office / 60% WFH)",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
+    "salary": "Permanent and 6-month FTC options",
+    "status": "Researching",
+    "description": "Three specialist roles for a scaling deep tech company modernising workplace tech: 1) Senior Endpoint Engineer (Intune) permanent – own Intune, Autopilot, multi-platform (Windows/macOS/iOS/Linux), compliance, security baselines. 2) IAM Engineer (Entra ID) permanent – Conditional Access, MFA, PIM, identity governance. 3) Modern Workplace Deployment Engineer (Intune & Entra ID) 6-month FTC. Hybrid London/Reading.",
+    "notes": "Outstanding match across Intune, Autopilot, Entra ID, Conditional Access and PowerShell. Multiple role options, hybrid. From web scan.",
+    "source": "web-scan"
+  },
+  {
+    "id": "tria-senior-euc-remote",
+    "company": "TRIA",
+    "title": "Senior EUC Engineer",
+    "location": "UK Remote (occasional travel to London or Knutsford)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-euc-engineer-at-tria-4502520391",
+    "salary": "Competitive (permanent)",
+    "status": "Researching",
+    "description": "Senior EUC / Modern Workplace role: administration and improvement of Microsoft 365, Entra ID, Active Directory, SharePoint. Develop and maintain endpoint management with Microsoft Intune and Autopilot. PowerShell automation. Occasional travel only.",
+    "notes": "Strong Intune/Autopilot/Entra ID/M365/PowerShell match. Mostly remote UK. From web scan.",
+    "source": "web-scan"
   }
 ]
