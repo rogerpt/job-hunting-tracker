@@ -194,5 +194,29 @@
     "description": "Manage and enhance M365 (Entra ID, Intune, Exchange Online), plan/deliver on-prem to Azure migrations, configure/secure Azure infra, Conditional Access, Purview, DLP. ~70% project / 30% BAU. Cloud migration programme.",
     "notes": "Solid senior M365/Intune/Entra/Azure hybrid role in investment management. Central London hybrid. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "ecs-senior-m365-azure-london",
+    "company": "ECS Resource Group (technology services client)",
+    "title": "Senior Microsoft 365 & Azure Engineer",
+    "location": "London – Hybrid",
+    "link": "https://www.itjobboard.co.uk/job/16928468/senior-microsoft-365-azure-engineer/",
+    "salary": "£55,000 – £70,000 DOE",
+    "status": "Researching",
+    "description": "Hands-on senior role in growing Solutions function: solution design, project delivery and technical ownership across Azure and Microsoft 365. Lead technical discovery, design/deliver cloud solutions, own migrations/implementations, escalate complex issues, improve automation. Strong Azure, M365, Entra ID, Intune/Autopilot, Conditional Access, Defender/Purview, PowerShell, Microsoft Graph, networking. Client-facing.",
+    "notes": "Excellent senior M365/Azure/Entra/Intune/Autopilot match with client delivery focus. London hybrid, competitive permanent salary. From web scan.",
+    "source": "web-scan"
+  },
+  {
+    "id": "linsco-senior-m365-infra-berkshire",
+    "company": "Linsco (local authority client)",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire – Hybrid (1-2 days/week on site)",
+    "link": "https://www.it-jobs.co.uk/job/225930175/senior-m365-infrastructure-engineer",
+    "salary": "£430/day (umbrella)",
+    "status": "Researching",
+    "description": "Hands-on senior role for local authority: implement, maintain and support Microsoft infrastructure across on-prem, cloud and hybrid. Third-line support, Windows Server/AD/DNS/DHCP/Hyper-V, Microsoft 365/Azure/Entra ID, Intune/SCCM/WSUS endpoint management, upgrades, migrations, projects. Rolling 3-month contract.",
+    "notes": "Solid senior M365/Entra/Intune/Azure hybrid infrastructure match in public sector. Light hybrid Berkshire, contract rate. From web scan.",
+    "source": "web-scan"
   }
 ]
