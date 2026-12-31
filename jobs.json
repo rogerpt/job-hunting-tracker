@@ -238,5 +238,29 @@
     "description": "Own enterprise endpoint platforms across Hitachi Europe and customers. Microsoft Intune, MECM/SCCM, Windows Autopilot, Entra ID, AD, GPO, security baselines, compliance, application deployment. Hybrid 1 day/week in Datchet office.",
     "notes": "Strong Intune/MECM/Autopilot/Entra ID match. Hybrid Berkshire permanent. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "morsonedge-senior-euc-coventry",
+    "company": "Morson Edge (utility client)",
+    "title": "Senior EUC Engineer",
+    "location": "Coventry – Hybrid (2-3 days onsite + Midlands travel)",
+    "link": "https://www.nottinghamjobs.co.uk/job/225922847/senior-euc-engineer",
+    "salary": "Up to £500/day Inside IR35 (6 months)",
+    "status": "Researching",
+    "description": "Technical lead for Windows 10 to Windows 11 migrations across Midlands offices for major utility. Extensive Intune, SCCM, Autopilot, hybrid endpoint management, application packaging. Hybrid Coventry with travel.",
+    "notes": "Strong Intune/SCCM/Autopilot/Win11 migration lead match. Hybrid contract. From web scan.",
+    "source": "web-scan"
+  },
+  {
+    "id": "queensquare-entra-id-sme-reading",
+    "company": "Queen Square Recruitment (client)",
+    "title": "Microsoft Entra ID SME",
+    "location": "Reading, Berkshire – Hybrid/Onsite Preferred",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-entra-id-sme-at-queen-square-recruitment-4501611247",
+    "salary": "£480/day Inside IR35 (6 months)",
+    "status": "Researching",
+    "description": "Design, implement and optimise enterprise Entra ID solutions. Conditional Access, MFA, Identity Protection, PIM, hybrid identity (Entra Connect), Identity Governance, Access Reviews, PowerShell/Graph automation. Hybrid Reading.",
+    "notes": "Excellent deep Entra ID / Conditional Access / PIM / Identity Governance match. Hybrid Reading contract. From web scan.",
+    "source": "web-scan"
   }
 ]
