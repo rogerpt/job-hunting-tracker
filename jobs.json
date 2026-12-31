@@ -118,5 +118,53 @@
     "description": "Senior M365 Engineer for MSP serving financial services. Entra ID, Intune, Conditional Access, Defender, Exchange, Teams.",
     "notes": "Strong senior M365/Intune match. Hybrid London MSP.",
     "source": "web-scan"
+  },
+  {
+    "id": "goldgroup-senior-endpoint-slough",
+    "company": "Gold Group (global client)",
+    "title": "Senior Endpoint Management Engineer (Microsoft Intune)",
+    "location": "Slough, Berkshire – Hybrid (1 day/week office)",
+    "link": "https://hirify.me/jobs/1591733-senior-endpoint-management-engineer",
+    "salary": "£60,000 – £65,000 + benefits & bonus",
+    "status": "Researching",
+    "description": "Own enterprise endpoint platforms. Microsoft Intune, MECM/SCCM, Windows Autopilot, Entra ID, AD, GPO, compliance, co-management and migration from MECM to Intune. Technical SME for modern device management.",
+    "notes": "Excellent Intune/Autopilot/Entra ID/MECM match. Hybrid Slough 1 day/week. Permanent.",
+    "source": "web-scan"
+  },
+  {
+    "id": "cloudbridge-senior-m365-consultant-remote",
+    "company": "Cloud Bridge Tech Recruitment (FS client)",
+    "title": "Senior Microsoft 365 Consultant / M365 Migration Engineer",
+    "location": "Fully Remote (UK only)",
+    "link": "https://uk.linkedin.com/jobs/view/m365-migration-engineer-12-month-fully-remote-contract-at-cloud-bridge-tech-recruitment-4499161474",
+    "salary": "Up to £600/day Inside IR35 (12-month contract)",
+    "status": "Researching",
+    "description": "Hands-on Senior M365 Consultant for major transformation programme at international financial services client. Tenant management, Intune endpoint management & provisioning, Defender security, migrations, governance. Fully remote UK.",
+    "notes": "Strong senior M365/Intune/Defender match. Fully remote, high day rate. Start early January.",
+    "source": "web-scan"
+  },
+  {
+    "id": "redking-senior-infra-slough",
+    "company": "Red King Resourcing (multi-country client)",
+    "title": "Senior Infrastructure Engineer",
+    "location": "Slough, Berkshire – Hybrid",
+    "link": "https://www.cv-library.co.uk/job/225908659/senior-infrastructure-engineer",
+    "salary": "£550 – £650/day Inside IR35",
+    "status": "Researching",
+    "description": "Own diverse hybrid Microsoft infrastructure. Azure (networking, compute, backup, DR), Entra ID (SSO, Conditional Access, identity governance), M365 (Exchange, Teams, SharePoint), Intune & Autopilot (Win11, packaging, patching), networking, PowerShell. Project delivery + operations.",
+    "notes": "Excellent Entra ID/Intune/Autopilot/M365/Azure match. High day rate hybrid Slough contract.",
+    "source": "web-scan"
+  },
+  {
+    "id": "linsco-senior-m365-berkshire",
+    "company": "Linsco (Berkshire local authority)",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire – Hybrid (1-2 days/week on site)",
+    "link": "https://www.cv-library.co.uk/job/225930175/senior-m365-infrastructure-engineer",
+    "salary": "£430/day (umbrella, rolling 3-month contract)",
+    "status": "Researching",
+    "description": "Support and administer Microsoft 365, Azure, Entra ID, Intune, SCCM, WSUS for local authority. Windows Server, AD, DNS, DHCP, Hyper-V. Infrastructure upgrades, migrations and technical improvements. Hybrid Berkshire.",
+    "notes": "Solid senior M365/Entra ID/Intune match. Public sector hybrid contract.",
+    "source": "web-scan"
   }
 ]
