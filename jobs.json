@@ -1,1 +1,57 @@
-PLACEHOLDER - need full content
+[
+  {
+    "id": "tech-resourcing-intune-entra-2026",
+    "company": "Technology Resourcing",
+    "title": "Microsoft Intune and Entra ID Specialists (x3)",
+    "location": "London / Reading hybrid (40% office)",
+    "salary": "Permanent / FTC",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "3 roles: Senior Endpoint Engineer (Intune/Autopilot/macOS/Windows), IAM Engineer (Entra ID/Conditional Access/PIM), ownership of endpoint and identity platforms for deep-tech client."
+  },
+  {
+    "id": "gold-group-senior-endpoint-slough",
+    "company": "Gold Group",
+    "title": "Senior Endpoint Management Engineer",
+    "location": "Slough hybrid (1 day/week)",
+    "salary": "£60,000 - £65,000 + benefits/bonus",
+    "link": "https://www.it-jobs.co.uk/job/225924918/senior-endpoint-management-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Intune, MECM/SCCM, Autopilot, Entra ID, GPO, co-management, modernisation of enterprise endpoint estate."
+  },
+  {
+    "id": "red-king-senior-infra-slough",
+    "company": "Red King Resourcing",
+    "title": "Senior Infrastructure Engineer",
+    "location": "Slough hybrid",
+    "salary": "£550 - £650/day Inside IR35",
+    "link": "https://www.cv-library.co.uk/job/225908659/senior-infrastructure-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Ownership of Azure, Entra ID (SSO/CA), M365, Intune/Autopilot, networking, hybrid Microsoft infrastructure."
+  },
+  {
+    "id": "oqc-senior-endpoint-reading",
+    "company": "Oxford Quantum Circuits (OQC)",
+    "title": "Senior Endpoint Engineer (Microsoft Intune)",
+    "location": "Reading hybrid",
+    "salary": "~£52k",
+    "link": "https://uk.linkedin.com/jobs/view/senior-endpoint-engineer-microsoft-intune-at-oqc-4500031789",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Own Intune tenant, Autopilot, compliance for Conditional Access, Windows/macOS/iOS, security baselines."
+  },
+  {
+    "id": "linsco-senior-m365-berkshire",
+    "company": "Linsco",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire hybrid (1-2 days)",
+    "salary": "£430/day",
+    "link": "https://www.cv-library.co.uk/job/225930175/senior-m365-infrastructure-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "M365, Azure, Entra ID, Intune, SCCM, Windows Server for local authority."
+  }
+]
