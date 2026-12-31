@@ -190,5 +190,17 @@
     "description": "Hands-on management and security of Microsoft-based IT infrastructure (Azure, Microsoft 365, Entra ID, Exchange Online, SharePoint, Teams, Defender, Intune) for ~30-employee business. First- to third-line support with focus on operational stability, security compliance (ISO 27001), and network systems. Hybrid London E1.",
     "notes": "Strong hands-on M365/Azure/Entra ID/Intune match for smaller environment. Hybrid. From Indeed email.",
     "source": "email-indeed"
+  },
+  {
+    "id": "xact-senior-m365-network-reading",
+    "company": "XACT Placements (MSP client)",
+    "title": "Senior Microsoft 365 & Network Engineer",
+    "location": "Reading – Hybrid (with customer site travel)",
+    "link": "https://uk.jobted.com/job/fc1f228bb9149f626af80475d9ac5a42",
+    "salary": "£50,000 – £60,000",
+    "status": "Researching",
+    "description": "Lead customer projects and act as senior technical escalation for Microsoft 365 and networking. Hands-on Exchange Online, SharePoint, Teams, Entra ID (Conditional Access, MFA, hybrid identity), Intune/Autopilot, Defender/Purview, PowerShell. MSP multi-client environment. Hybrid from Reading HQ with regional travel.",
+    "notes": "Strong senior M365/Entra ID/Intune/Autopilot match. Hybrid Reading permanent. From web scan.",
+    "source": "web-scan"
   }
 ]
