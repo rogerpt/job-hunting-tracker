@@ -166,5 +166,17 @@
     "description": "Support and administer Microsoft 365, Azure, Entra ID, Intune, SCCM, WSUS for local authority. Windows Server, AD, DNS, DHCP, Hyper-V. Infrastructure upgrades, migrations and technical improvements. Hybrid Berkshire.",
     "notes": "Solid senior M365/Entra ID/Intune match. Public sector hybrid contract.",
     "source": "web-scan"
+  },
+  {
+    "id": "itecopeople-senior-infra-azure-intune-berkshire",
+    "company": "itecopeople (client)",
+    "title": "Senior Infrastructure Engineer (Azure / Intune / Windows 365 / Exchange)",
+    "location": "Berkshire – Hybrid (1-2 days/week on site)",
+    "link": "https://cloudcomputingjobs.co.uk/jobs/senior-infrastructure-engineer-azureintunem365exchange-itecopeople",
+    "salary": "£425/day Inside IR35 (4-6 months, extendable)",
+    "status": "Researching",
+    "description": "Support hybrid on-premises and Azure infrastructure. Focus on Intune, Windows 365, Exchange Online/On-Prem, Azure IaaS, Entra ID, PowerShell. Modern workplace and core infrastructure operations.",
+    "notes": "Strong Intune/Windows 365/Azure/Entra ID/PowerShell match. Hybrid Berkshire contract. From web scan.",
+    "source": "web-scan"
   }
 ]
