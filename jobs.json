@@ -2,6 +2,108 @@
   {
     "id": "reply-senior-ict",
     "company": "Reply",
-    "title": "Senior ICT Infrastructure Engineer"
+    "title": "Senior ICT Infrastructure Engineer",
+    "location": "UK hybrid",
+    "status": "Researching",
+    "source": "manual"
+  },
+  {
+    "id": "cloudbridge-m365-migration-remote",
+    "company": "Cloud Bridge Tech Recruitment",
+    "title": "M365 Migration Engineer / Senior M365 Consultant",
+    "location": "UK Fully Remote",
+    "salary": "Up to £600/day Inside IR35",
+    "link": "https://uk.linkedin.com/jobs/view/m365-migration-engineer-12-month-contract-uk-fully-remote-at-cloud-bridge-tech-recruitment-4501396123",
+    "source": "email-linkedin",
+    "status": "Researching",
+    "notes": "12-month contract, Intune/Defender/tenant migration for FS client"
+  },
+  {
+    "id": "areti-m365-migration-consultants",
+    "company": "Areti Group",
+    "title": "Microsoft 365 Migration Consultants (x2)",
+    "location": "UK Remote (occasional Bristol)",
+    "salary": "Up to £65k + benefits",
+    "link": "https://uk.linkedin.com/jobs/view/2x-microsoft-365-migration-consultants-uk-remote-at-areti-group-b-corp%E2%84%A2-4485621202",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Fixed-term to 31 Mar with likely extension, tenant-to-tenant migrations, Entra/Intune/Defender"
+  },
+  {
+    "id": "techresourcing-intune-entra",
+    "company": "Technology Resourcing",
+    "title": "Microsoft Intune and Entra ID specialists (x3)",
+    "location": "London/Reading hybrid",
+    "salary": "",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Senior Endpoint + IAM roles, PowerShell/Graph"
+  },
+  {
+    "id": "goldgroup-senior-endpoint-slough",
+    "company": "Gold Group",
+    "title": "Senior Endpoint Management Engineer",
+    "location": "Slough hybrid (1 day/week)",
+    "salary": "£60-65k + benefits",
+    "link": "https://www.it-jobs.co.uk/job/225924918/senior-endpoint-management-engineer",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Intune/Autopilot/MECM/Entra"
+  },
+  {
+    "id": "redking-senior-infra-slough",
+    "company": "Red King Resourcing",
+    "title": "Senior Infrastructure Engineer",
+    "location": "Slough hybrid",
+    "salary": "£550-650/day Inside IR35",
+    "link": "",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Entra ID/Conditional Access/Intune/Autopilot/M365/Azure ownership"
+  },
+  {
+    "id": "linsco-senior-m365-berkshire",
+    "company": "Linsco",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire hybrid (1-2 days)",
+    "salary": "£430/day",
+    "link": "https://diversejobsmatter.co.uk/job/26957709/senior-m365-infrastructure-engineer/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Local authority, M365/Azure/Entra/Intune/SCCM"
+  },
+  {
+    "id": "oqc-senior-endpoint-reading",
+    "company": "Oxford Quantum Circuits",
+    "title": "Senior Endpoint Engineer (Microsoft Intune)",
+    "location": "Reading hybrid",
+    "salary": "",
+    "link": "https://uk.linkedin.com/jobs/view/senior-endpoint-engineer-microsoft-intune-at-oqc-4500031789",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Full ownership Intune/Autopilot/compliance/PowerShell/Graph/Entra"
+  },
+  {
+    "id": "itecopeople-senior-infra-berkshire",
+    "company": "itecopeople",
+    "title": "Senior Infrastructure Engineer (Azure/Intune/Windows 365)",
+    "location": "Berkshire hybrid (1-2 days)",
+    "salary": "£425/day Inside IR35",
+    "link": "https://cloudcomputingjobs.co.uk/jobs/senior-infrastructure-engineer-azureintunem365exchange-itecopeople",
+    "source": "web",
+    "status": "Researching",
+    "notes": "4-6 months, PowerShell/Entra/Exchange"
+  },
+  {
+    "id": "xact-senior-m365-reading",
+    "company": "XACT Placements",
+    "title": "Senior Microsoft 365 & Network Engineer",
+    "location": "Reading hybrid + travel",
+    "salary": "£50-60k",
+    "link": "",
+    "source": "web",
+    "status": "Researching",
+    "notes": "MSP, Entra/Conditional Access/Intune/Autopilot"
   }
 ]
