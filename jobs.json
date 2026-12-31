@@ -202,5 +202,17 @@
     "description": "Lead customer projects and act as senior technical escalation for Microsoft 365 and networking. Hands-on Exchange Online, SharePoint, Teams, Entra ID (Conditional Access, MFA, hybrid identity), Intune/Autopilot, Defender/Purview, PowerShell. MSP multi-client environment. Hybrid from Reading HQ with regional travel.",
     "notes": "Strong senior M365/Entra ID/Intune/Autopilot match. Hybrid Reading permanent. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "ukhsa-senior-specialist-identity-azure",
+    "company": "UK Health Security Agency",
+    "title": "Senior Specialist Engineer (Identity Azure)",
+    "location": "Hybrid – London (Canary Wharf), Liverpool, Leeds or Birmingham",
+    "link": "https://uk.linkedin.com/jobs/view/senior-specialist-engineer-identity-azure-at-uk-health-security-agency-4497324085",
+    "salary": "£57,983 – £72,825 (Civil Service Grade 7, possible Market Pay Supplement)",
+    "status": "Researching",
+    "description": "Lead technical authority for Microsoft Entra ID and Azure Identity. Hands-on administration and optimisation of Entra ID, Conditional Access, AD hybrid, authentication, enterprise apps, Defender for Identity. Senior escalation, service improvements, mentoring. Permanent hybrid public sector.",
+    "notes": "Strong senior Entra ID / Conditional Access / hybrid identity match. Public sector hybrid, solid salary band. From web scan.",
+    "source": "web-scan"
   }
 ]
