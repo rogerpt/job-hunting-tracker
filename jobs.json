@@ -262,5 +262,29 @@
     "description": "Design, implement and optimise enterprise Entra ID solutions. Conditional Access, MFA, Identity Protection, PIM, hybrid identity (Entra Connect), Identity Governance, Access Reviews, PowerShell/Graph automation. Hybrid Reading.",
     "notes": "Excellent deep Entra ID / Conditional Access / PIM / Identity Governance match. Hybrid Reading contract. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "equiniti-modern-workplace-intune-sme",
+    "company": "Equiniti",
+    "title": "Modern Workplace Engineer (Intune SME)",
+    "location": "Hybrid – London, Cardiff, Crawley, Reading or Worthing",
+    "link": "https://uk.linkedin.com/jobs/view/modern-workplace-engineer-intune-sme-at-equiniti-4499870864",
+    "salary": "£70,000 – £85,000 est.",
+    "status": "Researching",
+    "description": "Intune SME for Modern Workplace Engineering team managing 10,000-device estate. Design/implement endpoint solutions with Intune and PowerShell, lead migrations to cloud-native, automation for compliance and security. Working knowledge of Entra ID, AD, M365, Defender, Azure.",
+    "notes": "Excellent senior Intune/PowerShell/Entra ID match for large estate. Multi-site hybrid permanent. From web scan.",
+    "source": "web-scan"
+  },
+  {
+    "id": "gazelle-entra-id-sme-wokingham",
+    "company": "Gazelle Global",
+    "title": "Entra ID SME",
+    "location": "Wokingham, Berkshire – Hybrid/Onsite preferred (3 days)",
+    "link": "https://uk.linkedin.com/jobs/view/entra-id-sme-at-gazelle-global-4501175814",
+    "salary": "Competitive day rate (6-12 month contract)",
+    "status": "Researching",
+    "description": "Own enterprise identity and access management for major cybersecurity programme. Deep Entra ID, hybrid identity (Entra Connect), Conditional Access, MFA, PIM, Identity Protection, Access Reviews, SSO, PowerShell and Microsoft Graph automation.",
+    "notes": "Strong deep Entra ID / Conditional Access / PIM / Graph automation match. Contract hybrid Wokingham. From web scan.",
+    "source": "web-scan"
   }
 ]
