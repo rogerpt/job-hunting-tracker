@@ -1,1 +1,14 @@
-See /tmp/jobs_updated.json - updating with full content
+[
+  {
+    "id": "reply-senior-ict",
+    "company": "Reply",
+    "title": "Senior ICT Infrastructure Engineer",
+    "location": "UK / Hybrid (travel to offices)",
+    "link": "https://www.reply.com/en/about/careers/uk/job-application/JO-SF-11357",
+    "salary": "£60-80k est.",
+    "status": "Preparing",
+    "description": "Own Microsoft 365, Intune, Entra ID, Purview, Conditional Access, endpoint security. New tenant build, Zero Trust, PowerShell, Graph API, Terraform preferred. SC clearance. Hands-on 1st-3rd line.",
+    "notes": "Strong match on Intune / Entra ID / Purview / PowerShell. Gap: Autopilot depth, SC clearance.",
+    "source": "seed"
+  }
+]
