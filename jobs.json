@@ -214,5 +214,29 @@
     "description": "Lead technical authority for Microsoft Entra ID and Azure Identity. Hands-on administration and optimisation of Entra ID, Conditional Access, AD hybrid, authentication, enterprise apps, Defender for Identity. Senior escalation, service improvements, mentoring. Permanent hybrid public sector.",
     "notes": "Strong senior Entra ID / Conditional Access / hybrid identity match. Public sector hybrid, solid salary band. From web scan.",
     "source": "web-scan"
+  },
+  {
+    "id": "franklinfitch-senior-m365-london",
+    "company": "Franklin Fitch (MSP client)",
+    "title": "Senior M365 Engineer",
+    "location": "London – Hybrid (office and client-site as required)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-m365-engineer-at-franklin-fitch-4503728475",
+    "salary": "Contract (rate not specified)",
+    "status": "Researching",
+    "description": "Senior hands-on M365 Engineer for MSP. Deliver client projects, act as Tier 3 escalation for cloud/identity/endpoint/hybrid issues. Strong M365 (Exchange, Teams, SharePoint, OneDrive), Entra ID, Conditional Access, MFA, SSO, Intune/Autopilot, device compliance, MDM/MAM. Hybrid London with client travel.",
+    "notes": "Excellent senior M365/Entra ID/Intune/Autopilot match. Contract hybrid London. From web scan.",
+    "source": "web-scan"
+  },
+  {
+    "id": "hitachi-senior-endpoint-datchet",
+    "company": "Hitachi Europe",
+    "title": "Senior Endpoint Management Engineer",
+    "location": "Datchet/Slough, Berkshire – Hybrid (1 day/week office)",
+    "link": "https://jobera.com/job/hitachi-senior-endpoint-management-engineer-49f4ef4a/",
+    "salary": "£70,000 – £105,000 est.",
+    "status": "Researching",
+    "description": "Own enterprise endpoint platforms across Hitachi Europe and customers. Microsoft Intune, MECM/SCCM, Windows Autopilot, Entra ID, AD, GPO, security baselines, compliance, application deployment. Hybrid 1 day/week in Datchet office.",
+    "notes": "Strong Intune/MECM/Autopilot/Entra ID match. Hybrid Berkshire permanent. From web scan.",
+    "source": "web-scan"
   }
 ]
