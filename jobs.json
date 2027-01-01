@@ -226,5 +226,38 @@
     "source": "web",
     "status": "Researching",
     "notes": "Senior consultancy, tenant-to-tenant migrations (Quest), Entra/Intune/Defender/Purview"
+  },
+  {
+    "id": "smartstream-senior-m365-platform-bristol",
+    "company": "Smartstream Limited",
+    "title": "Senior M365 Platform Engineer",
+    "location": "Bristol hybrid (3 days office)",
+    "salary": "£50-60k (6-month FTC)",
+    "link": "https://diversejobsmatter.co.uk/job/26323667/senior-m365-platform-engineer-6-month-ftc/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Global M365 tenant ownership: Exchange Online/security, SharePoint/OneDrive/Teams, Entra ID, Copilot, PowerShell/Graph automation"
+  },
+  {
+    "id": "cityfibre-senior-m365-specialist-telford",
+    "company": "CityFibre",
+    "title": "Senior Microsoft 365 Specialist",
+    "location": "Telford hybrid (2 days/week)",
+    "salary": "Up to £64k + bonus",
+    "link": "https://uk.linkedin.com/jobs/view/senior-microsoft-365-specialist-at-cityfibre-4488769886",
+    "source": "web",
+    "status": "Researching",
+    "notes": "M365 E5, Entra ID, Intune, Defender, Purview, Copilot, PowerShell/Graph, identity/endpoint/security ownership"
+  },
+  {
+    "id": "falconsmartit-m365-engineer-london",
+    "company": "Falcon Smart IT",
+    "title": "Microsoft 365 Engineer",
+    "location": "London hybrid",
+    "salary": "",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-365-engineer-at-falcon-smart-it-falconsmartit-4504986280",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Senior SME contract, tenant migrations/integrations, SharePoint/OneDrive, Entra ID, PowerShell/Graph, Copilot/Purview"
   }
 ]
