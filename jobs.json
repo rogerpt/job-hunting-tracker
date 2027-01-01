@@ -86,5 +86,38 @@
     "source": "web-scan",
     "status": "Researching",
     "description": "Senior technical role for ~9,000 Windows & Apple devices. Intune, Entra ID, Zero Trust, Autopilot, compliance, security baselines, PowerShell. Hybrid from Leicester/Hinckley/Solihull offices."
+  },
+  {
+    "id": "web-20270101-areti",
+    "company": "Areti Group",
+    "title": "Lead Identity & Access Consultant (Entra ID)",
+    "location": "UK Remote (occasional Bristol, monthly)",
+    "salary": "£75,000–£85,000 FTC to 31 Mar 2027 (likely extend)",
+    "link": "https://uk.linkedin.com/jobs/view/lead-identity-access-consultant-entra-id-ad-at-areti-group-b-corp%E2%84%A2-4497617731",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Senior hands-on consultancy leading Identity & Access for global manufacturing tenant-to-tenant M365 programme. Deep Entra ID, Conditional Access, PIM, Identity Governance, hybrid AD, lifecycle management. Remote-first with monthly Bristol travel."
+  },
+  {
+    "id": "web-20270101-intec",
+    "company": "Intec Select",
+    "title": "Modern Workspace Engineer (M365)",
+    "location": "UK Remote (site travel as required)",
+    "salary": "Up to £80,000 + £10,000 bonus",
+    "link": "https://www.nottinghamjobs.co.uk/job/225920197/modern-workspace-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Senior technical consultant in global technology consultancy. Design and deliver complex M365 tenant-to-tenant migrations, Entra ID, Intune, Defender, Purview, Quest ODM. Customer-facing professional services role."
+  },
+  {
+    "id": "web-20270101-viqu",
+    "company": "VIQU IT",
+    "title": "Senior Infrastructure Engineer",
+    "location": "UK Fully Remote",
+    "salary": "Up to £75,000",
+    "link": "https://viqu.co.uk/job/senior-infrastructure-engineer-6/",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Hands-on ownership of cloud, network and on-premises infrastructure. Strong focus on Entra ID (Conditional Access, MFA, RBAC, PIM), Intune & NinjaOne for endpoints, Azure migrations, networking, M365. ~60% project work, fully remote UK."
   }
 ]
