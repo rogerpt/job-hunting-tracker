@@ -105,5 +105,38 @@
     "source": "web",
     "status": "Researching",
     "notes": "MSP, Entra/Conditional Access/Intune/Autopilot"
+  },
+  {
+    "id": "xoriant-infra-m365-canary-wharf",
+    "company": "Xoriant",
+    "title": "Infrastructure M365 Engineer",
+    "location": "Canary Wharf hybrid (2 days/week)",
+    "salary": "Inside IR35 contract, 12+ months",
+    "link": "https://uk.linkedin.com/jobs/view/infrastructure-m365-engineer-at-xoriant-4503430823",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Investment banking, M365/Entra/Intune/Conditional Access/Defender/Purview/PowerShell, security-focused"
+  },
+  {
+    "id": "hitachi-senior-endpoint-datchet",
+    "company": "Hitachi Europe",
+    "title": "Senior Endpoint Management Engineer",
+    "location": "Datchet/Slough hybrid (1 day/week)",
+    "salary": "Est. £70-105k",
+    "link": "https://www.liftmycv.com/job/senior-endpoint-management-engineer-hitachi-europe-ltd-7a706743/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Intune/MECM/Autopilot/Entra ID ownership, global estate"
+  },
+  {
+    "id": "equiniti-intune-sme",
+    "company": "Equiniti",
+    "title": "Modern Workplace Engineer (Intune SME)",
+    "location": "Hybrid multi-site (London/Cardiff/Crawley/Reading/Worthing)",
+    "salary": "Est. £70-85k",
+    "link": "https://uk.linkedin.com/jobs/view/modern-workplace-engineer-intune-sme-at-equiniti-4499870864",
+    "source": "web",
+    "status": "Researching",
+    "notes": "10k devices, PowerShell/Intune/Entra/Defender, SME role"
   }
 ]
