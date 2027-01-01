@@ -171,5 +171,27 @@
     "source": "email-linkedin",
     "status": "Researching",
     "notes": "MSP client delivery, M365/Entra ID/Conditional Access/hybrid, project + escalation focus"
+  },
+  {
+    "id": "nigelfrank-senior-systems-m365-azure",
+    "company": "Nigel Frank International",
+    "title": "Senior Systems Engineer – Microsoft 365 & Azure",
+    "location": "Central London hybrid (3 days/week)",
+    "salary": "",
+    "link": "https://uk.linkedin.com/jobs/view/senior-systems-engineer-%E2%80%93-microsoft-365-azure-at-nigel-frank-international-4502884121",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Investment management client, permanent, ~70% project/30% BAU, M365/Entra/Intune/Autopilot/Azure migrations"
+  },
+  {
+    "id": "cameronkennedy-senior-cloud-identity-m365",
+    "company": "Cameron Kennedy",
+    "title": "Senior Cloud, Identity & Microsoft 365 Engineer",
+    "location": "London permanent",
+    "salary": "",
+    "link": "https://uk.linkedin.com/jobs/view/senior-cloud-identity-microsoft-365-engineer-at-cameron-kennedy-4498774113",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Wealth manager greenfield: new AD forest, M365 tenant, Entra ID, Conditional Access, Intune, tenant-to-tenant migrations"
   }
 ]
