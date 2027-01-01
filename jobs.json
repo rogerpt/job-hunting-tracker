@@ -90,10 +90,10 @@
     "title": "Senior Infrastructure Engineer (Azure/Intune/Windows 365)",
     "location": "Berkshire hybrid (1-2 days)",
     "salary": "£425/day Inside IR35",
-    "link": "https://cloudcomputingjobs.co.uk/jobs/senior-infrastructure-engineer-azureintunem365exchange-itecopeople",
     "source": "web",
     "status": "Researching",
-    "notes": "4-6 months, PowerShell/Entra/Exchange"
+    "notes": "4-6 months, PowerShell/Entra/Exchange",
+    "link": "https://cloudcomputingjobs.co.uk/jobs/senior-infrastructure-engineer-azureintunem365exchange-itecopeople"
   },
   {
     "id": "xact-senior-m365-reading",
@@ -259,5 +259,27 @@
     "source": "web",
     "status": "Researching",
     "notes": "Senior SME contract, tenant migrations/integrations, SharePoint/OneDrive, Entra ID, PowerShell/Graph, Copilot/Purview"
+  },
+  {
+    "id": "simplify-senior-it-m365-leicester",
+    "company": "Simplify Group",
+    "title": "Senior IT M365 Engineer",
+    "location": "Hybrid Leicester/Home (initially 3-4 days office, then 2-3)",
+    "salary": "£65-75k (6-month FTC)",
+    "link": "https://uk.indeed.com/viewjob?jk=ade7fa485c1ae97d",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Full M365 suite ownership incl. Exchange, Purview, Defender, Intune, PIM; MS-102 preferred; Hybrid Infrastructure Team"
+  },
+  {
+    "id": "franklinfitch-senior-m365-london",
+    "company": "Franklin Fitch",
+    "title": "Senior M365 Engineer",
+    "location": "London hybrid (office + client sites)",
+    "salary": "Contract",
+    "link": "https://uk.linkedin.com/jobs/view/senior-m365-engineer-at-franklin-fitch-4503728475",
+    "source": "web",
+    "status": "Researching",
+    "notes": "MSP client delivery, M365/Entra ID/Conditional Access/Intune/Autopilot/hybrid identity, project + Tier 3 escalation"
   }
 ]
