@@ -119,5 +119,38 @@
     "source": "web-scan",
     "status": "Researching",
     "description": "Hands-on ownership of cloud, network and on-premises infrastructure. Strong focus on Entra ID (Conditional Access, MFA, RBAC, PIM), Intune & NinjaOne for endpoints, Azure migrations, networking, M365. ~60% project work, fully remote UK."
+  },
+  {
+    "id": "web-20270101-smartstream",
+    "company": "Smartstream",
+    "title": "Senior M365 Platform Engineer",
+    "location": "Bristol – Hybrid (3 days/week office)",
+    "salary": "£50,000–£60,000 (6-month FTC)",
+    "link": "https://www.engineeringjobs.co.uk/job/1277000000000237246/senior-m365-platform-engineer-6-month-ftc",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Senior technical ownership of global M365 tenant (Entra ID, Exchange Online, SharePoint/OneDrive/Teams, Copilot, email security). PowerShell & Microsoft Graph automation, identity lifecycle, SaaS integrations. Hybrid 3 days Bristol."
+  },
+  {
+    "id": "web-20270101-amtis",
+    "company": "Amtis Professional",
+    "title": "Modern Workplace Engineer (M365 / Intune)",
+    "location": "Leicestershire – Hybrid (1 day/week onsite)",
+    "salary": "£55,000–£60,000 + £5k car allowance",
+    "link": "https://www.itjobboard.co.uk/job/16956421/modern-workplace-engineer/",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Ownership of Intune environment (compliance, config profiles, Autopilot, Defender for Endpoint) and Entra ID (device identity, auth, access policies). Strong M365/endpoint focus, hybrid 1 day."
+  },
+  {
+    "id": "web-20270101-iteco",
+    "company": "itecopeople",
+    "title": "Senior Infrastructure Engineer (Azure / Intune / Windows 365 / Exchange)",
+    "location": "Berkshire – Hybrid (1–2 days/week)",
+    "salary": "£425/day Inside IR35 (4–6 months, extendable)",
+    "link": "https://cloudcomputingjobs.co.uk/jobs/senior-infrastructure-engineer-azureintunem365exchange-itecopeople",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Strengthen Azure and modern workplace capability: Intune / Endpoint Manager, Windows 365, Exchange Online/On-Prem, M365 admin, PowerShell, AD/Entra ID. Hybrid 1-2 days Berkshire, rolling contract."
   }
 ]
