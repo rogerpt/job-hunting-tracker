@@ -138,5 +138,38 @@
     "source": "web",
     "status": "Researching",
     "notes": "10k devices, PowerShell/Intune/Entra/Defender, SME role"
+  },
+  {
+    "id": "galliford-senior-modern-workplace",
+    "company": "Galliford Try",
+    "title": "Senior Modern Workplace Engineer",
+    "location": "Hybrid Leicester/Hinckley/Solihull",
+    "salary": "Est. £55-77k",
+    "link": "https://uk.linkedin.com/jobs/view/senior-modern-workplace-engineer-at-galliford-try-4489736943",
+    "source": "web",
+    "status": "Researching",
+    "notes": "~9000 devices, Intune/Entra/Conditional Access/Zero Trust/PowerShell/M365, senior SME"
+  },
+  {
+    "id": "searchability-senior-cyber-cloud",
+    "company": "Searchability",
+    "title": "Senior Cyber Security and Cloud Engineer",
+    "location": "City of London hybrid (3-4 days)",
+    "salary": "£60-65k",
+    "link": "https://searchability.co.uk/job/bridge-e86cb566-fe38-4640-a06b-e808df2bc557/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "MSP, Intune/Conditional Access/M365/Entra/Defender XDR, security + cloud ownership"
+  },
+  {
+    "id": "eci-senior-m365-london",
+    "company": "ECI",
+    "title": "Senior M365 Engineer",
+    "location": "London hybrid",
+    "salary": "Est. £63-77k",
+    "link": "https://uk.linkedin.com/jobs/view/senior-m365-engineer-at-eci-4500272191",
+    "source": "email-linkedin",
+    "status": "Researching",
+    "notes": "MSP client delivery, M365/Entra ID/Conditional Access/hybrid, project + escalation focus"
   }
 ]
