@@ -30,6 +30,17 @@
     "notes": "Fixed-term to 31 Mar with likely extension, tenant-to-tenant migrations, Entra/Intune/Defender"
   },
   {
+    "id": "areti-lead-iam-consultant-entra",
+    "company": "Areti Group",
+    "title": "Lead Identity & Access Consultant (Entra ID)",
+    "location": "UK Remote (occasional Bristol, monthly)",
+    "salary": "£75-85k (FTC to 31 Mar 2027, likely extend)",
+    "link": "https://uk.linkedin.com/jobs/view/lead-identity-access-consultant-entra-id-ad-at-areti-group-b-corp%E2%84%A2-4497617731",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Senior hands-on consulting for global manufacturing transformation; deep Entra ID, Conditional Access, PIM, Identity Governance, hybrid AD, lifecycle"
+  },
+  {
     "id": "techresourcing-intune-entra",
     "company": "Technology Resourcing",
     "title": "Microsoft Intune and Entra ID specialists (x3)",
@@ -281,5 +292,27 @@
     "source": "web",
     "status": "Researching",
     "notes": "MSP client delivery, M365/Entra ID/Conditional Access/Intune/Autopilot/hybrid identity, project + Tier 3 escalation"
+  },
+  {
+    "id": "anchor-digital-workspace-engineer-remote",
+    "company": "Anchor",
+    "title": "Digital Workspace Engineer",
+    "location": "UK Fully Remote (occasional travel)",
+    "salary": "£55k",
+    "link": "https://www.engineeringjobs.co.uk/job/225951078/digital-workspace-engineer",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Hands-on design/delivery of M365 and endpoint management (Intune), device standards, projects/migrations for housing/care org"
+  },
+  {
+    "id": "remote-intune-endpoint-specialist-contract",
+    "company": "Contracts IT Recruitment Consulting",
+    "title": "Modern Workplace Engineer - Intune & Endpoint Specialist",
+    "location": "UK Remote (occasional travel)",
+    "salary": "Competitive market rate (6-month contract)",
+    "link": "https://boards.recruitly.app/job/28390/1323/modern-workplace-engineer-intune-endpoint-specialist-6-months-uk",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Urgent 6-month remote contract; laptop refresh programme, Intune/Autopilot standardisation, M365/Entra ID, endpoint compliance"
   }
 ]
