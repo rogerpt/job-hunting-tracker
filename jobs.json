@@ -314,5 +314,16 @@
     "source": "web",
     "status": "Researching",
     "notes": "Urgent 6-month remote contract; laptop refresh programme, Intune/Autopilot standardisation, M365/Entra ID, endpoint compliance"
+  },
+  {
+    "id": "amtis-modern-workplace-leicestershire",
+    "company": "Amtis Professional Ltd",
+    "title": "Modern Workplace Engineer",
+    "location": "Leicestershire hybrid (1 day onsite, Swannington/Coalville)",
+    "salary": "£55-60k + £5k car allowance",
+    "link": "https://www.itjobboard.co.uk/job/16956421/modern-workplace-engineer/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Ownership of Intune, Entra ID, M365, Autopilot, Defender for Endpoint, device lifecycle for EUC"
   }
 ]
