@@ -1,1 +1,90 @@
-PLACEHOLDER
+[
+  {
+    "id": "web-20270101-tr",
+    "company": "Technology Resourcing",
+    "title": "Microsoft Intune and Entra ID specialists (x3)",
+    "location": "London and/or Reading – Hybrid (40% office / 60% WFH, ~2 days/week)",
+    "salary": "Permanent & 6-month FTC",
+    "link": "https://uk.linkedin.com/jobs/view/microsoft-intune-and-entra-id-specialists-x-3-at-technology-resourcing-4505427371",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Three specialist roles for a scaling deep-tech client: Senior Endpoint Engineer (Intune ownership across Windows/macOS/iOS/Linux, Autopilot, compliance, baselines), IAM Engineer (Entra ID, Conditional Access, MFA, PIM), and Modern Workplace Deployment Engineer (Intune & Entra ID, 6-month FTC). Hybrid, strong technical ownership."
+  },
+  {
+    "id": "web-20270101-gold",
+    "company": "Gold Group",
+    "title": "Senior Endpoint Management Engineer",
+    "location": "Slough, Berkshire – Hybrid (1 day/week office)",
+    "salary": "£60,000–£65,000 + benefits & bonus",
+    "link": "https://www.cv-library.co.uk/job/225924918/senior-endpoint-management-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Lead management and modernisation of enterprise endpoint platforms. Deep Intune, MECM/SCCM, Windows Autopilot, AD/GPO, Entra ID. Drive co-management to Intune migration, compliance, packaging and technical leadership."
+  },
+  {
+    "id": "web-20270101-redking",
+    "company": "Red King Resourcing",
+    "title": "Senior Infrastructure Engineer",
+    "location": "Slough, Berkshire – Hybrid",
+    "salary": "£550–£650/day Inside IR35",
+    "link": "https://www.cv-library.co.uk/job/225908659/senior-infrastructure-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Hands-on ownership of hybrid Microsoft infrastructure for multi-country business: Azure, Entra ID (SSO, Conditional Access, identity governance), M365, Intune & Autopilot (Win11, packaging, patching), networking. Project delivery + BAU, PowerShell automation."
+  },
+  {
+    "id": "web-20270101-linsco",
+    "company": "Linsco",
+    "title": "Senior M365 Infrastructure Engineer",
+    "location": "Berkshire (Local Authority) – Hybrid (1–2 days/week)",
+    "salary": "£430/day (umbrella)",
+    "link": "https://www.cv-library.co.uk/job/225930175/senior-m365-infrastructure-engineer",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Senior Microsoft infrastructure role supporting M365, Azure, Entra ID, Intune, SCCM, Windows Server, AD, Hyper-V for public-sector client. Hybrid 1-2 days, rolling 3-month contract."
+  },
+  {
+    "id": "web-20270101-oqc",
+    "company": "Oxford Quantum Circuits (OQC)",
+    "title": "Senior Endpoint Engineer (Microsoft Intune)",
+    "location": "Reading – Hybrid",
+    "salary": "Competitive (permanent)",
+    "link": "https://uk.linkedin.com/jobs/view/senior-endpoint-engineer-microsoft-intune-at-oqc-4500031789",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Own design, security and operation of endpoint estate (Windows, macOS, iOS, Linux) via Intune. Autopilot, compliance policies for Conditional Access, PowerShell/Graph automation, Entra ID day-to-day. Strong fit for modern endpoint ownership."
+  },
+  {
+    "id": "web-20270101-cloudbridge",
+    "company": "Cloud Bridge Tech Recruitment",
+    "title": "M365 Migration Engineer / Senior M365 Consultant",
+    "location": "UK Fully Remote",
+    "salary": "Up to £600/day Inside IR35 (12-month)",
+    "link": "https://uk.linkedin.com/jobs/view/m365-migration-engineer-12-month-contract-uk-fully-remote-at-cloud-bridge-tech-recruitment-4501396123",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Support major M365 transformation for large FS organisation. Intune & endpoint management, tenant administration, governance, security, device provisioning and application deployment. Fully remote UK-based."
+  },
+  {
+    "id": "web-20270101-xoriant",
+    "company": "Xoriant",
+    "title": "Infrastructure M365 Engineer",
+    "location": "Canary Wharf, London – Hybrid (2 days/week)",
+    "salary": "Inside IR35, 12+ months",
+    "link": "https://uk.linkedin.com/jobs/view/infrastructure-m365-engineer-at-xoriant-4503430823",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Design and implement secure M365 solutions for investment banking client. Entra ID, Intune, Conditional Access, Defender, Purview, PowerShell, Copilot, SharePoint/Teams/Exchange. Hybrid 2 days."
+  },
+  {
+    "id": "web-20270101-galliford",
+    "company": "Galliford Try",
+    "title": "Senior Modern Workplace Engineer",
+    "location": "Hybrid – Leicester / Hinckley / Solihull",
+    "salary": "Est. £63–77k",
+    "link": "https://uk.linkedin.com/jobs/view/senior-modern-workplace-engineer-at-galliford-try-4489736943",
+    "source": "web-scan",
+    "status": "Researching",
+    "description": "Senior technical role for ~9,000 Windows & Apple devices. Intune, Entra ID, Zero Trust, Autopilot, compliance, security baselines, PowerShell. Hybrid from Leicester/Hinckley/Solihull offices."
+  }
+]
