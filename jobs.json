@@ -193,5 +193,38 @@
     "source": "web",
     "status": "Researching",
     "notes": "Wealth manager greenfield: new AD forest, M365 tenant, Entra ID, Conditional Access, Intune, tenant-to-tenant migrations"
+  },
+  {
+    "id": "viqu-senior-infra-remote",
+    "company": "VIQU IT",
+    "title": "Senior Infrastructure Engineer",
+    "location": "UK Fully Remote",
+    "salary": "Up to £75k",
+    "link": "https://viqu.co.uk/job/senior-infrastructure-engineer-6/",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Entra ID/Conditional Access/PIM/Intune/NinjaOne ownership, Azure migrations, ISO 27001"
+  },
+  {
+    "id": "fiveguys-m365-security-infra",
+    "company": "Five Guys UK",
+    "title": "Microsoft 365 & Security Infrastructure Engineer",
+    "location": "London",
+    "salary": "£55-65k",
+    "link": "https://cybersecurityjobs.tech/jobs/microsoft-365-security-infrastructure-engineer-five-guys-london",
+    "source": "email-indeed",
+    "status": "Researching",
+    "notes": "Intune/Autopilot/Entra ID/Conditional Access/PIM/Zero Trust/endpoint security ownership"
+  },
+  {
+    "id": "intecselect-modern-workspace-remote",
+    "company": "Intec Select",
+    "title": "Modern Workspace Engineer (M365)",
+    "location": "UK Remote (occasional client)",
+    "salary": "£80k + £10k bonus",
+    "link": "https://www.nottinghamjobs.co.uk/job/225920197/modern-workspace-engineer",
+    "source": "web",
+    "status": "Researching",
+    "notes": "Senior consultancy, tenant-to-tenant migrations (Quest), Entra/Intune/Defender/Purview"
   }
 ]
