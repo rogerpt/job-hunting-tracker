@@ -1,5 +1,16 @@
 [
   {
+    "id": "email-20270102-asos",
+    "company": "ASOS.com",
+    "title": "Senior Engineer - Endpoint Experience",
+    "location": "London – Hybrid (at least 2 days/week office)",
+    "salary": "Competitive (senior engineering level, est. £70k+)",
+    "link": "https://www.linkedin.com/jobs/view/4483054430",
+    "source": "email-linkedin",
+    "status": "Researching",
+    "description": "Own technical approach for device management platforms: Intune for Windows and Jamf for Apple. Design versioned config-as-code pipelines, security baselines, endpoint automation, PowerShell/Graph/API work, staged rollouts, compliance and measurable service health. Senior hands-on role in Workplace Experience team. Strong Intune/endpoint ownership fit."
+  },
+  {
     "id": "web-20270101-tr",
     "company": "Technology Resourcing",
     "title": "Microsoft Intune and Entra ID specialists (x3)",
